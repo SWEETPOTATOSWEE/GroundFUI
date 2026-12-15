@@ -278,10 +278,10 @@ class FItemContentStyle with Diagnosticable, _$FItemContentStyleFunctions {
           [.disabled]: .delta(color: disabledMutedForeground),
         },
       ),
-      suffixedPadding: touch ? const .fromSTEB(10, 12.5, 6, 12.5) : const .fromSTEB(10, 6.5, 5, 6.5),
+      suffixedPadding: touch ? const .fromSTEB(16, 13, 14, 13) : const .fromSTEB(16, 12, 12, 12),
       unsuffixedPadding: touch
-          ? const .symmetric(horizontal: 10, vertical: 12.5)
-          : const .symmetric(horizontal: 10, vertical: 6.5),
+          ? const .symmetric(horizontal: 16, vertical: 13)
+          : const .symmetric(horizontal: 16, vertical: 12),
     );
   }
 }

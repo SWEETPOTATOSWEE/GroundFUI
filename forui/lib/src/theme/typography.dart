@@ -149,98 +149,98 @@ final class FTypeface extends FScalableExtension<FTypeface> with Diagnosticable 
   ///
   /// Defaults to:
   /// * Desktop — `fontSize` = 8, `height` = 1.
-  /// * Touch — `fontSize` = 10, `height` = 1.
+  /// * Touch — `fontSize` = 8, `height` = 1.
   final TextStyle xs3;
 
   /// The font size for extra extra small text.
   ///
   /// Defaults to:
   /// * Desktop — `fontSize` = 10, `height` = 1.
-  /// * Touch — `fontSize` = 12, `height` = 1.
+  /// * Touch — `fontSize` = 10, `height` = 1.
   final TextStyle xs2;
 
   /// The font size for extra small text.
   ///
   /// Defaults to:
   /// * Desktop — `fontSize` = 12, `height` = 1.
-  /// * Touch — `fontSize` = 14, `height` = 1.25.
+  /// * Touch — `fontSize` = 12, `height` = 1.25.
   final TextStyle xs;
 
   /// The font size for small text.
   ///
   /// Defaults to:
   /// * Desktop — `fontSize` = 14, `height` = 1.25.
-  /// * Touch — `fontSize` = 16, `height` = 1.5.
+  /// * Touch — `fontSize` = 14, `height` = 1.5.
   final TextStyle sm;
 
   /// The font size for medium text.
   ///
   /// Defaults to:
   /// * Desktop — `fontSize` = 16, `height` = 1.5.
-  /// * Touch — `fontSize` = 18, `height` = 1.75.
+  /// * Touch — `fontSize` = 16, `height` = 1.5.
   final TextStyle md;
 
   /// The font size for large text.
   ///
   /// Defaults to:
   /// * Desktop — `fontSize` = 18, `height` = 1.75.
-  /// * Touch — `fontSize` = 20, `height` = 1.75.
+  /// * Touch — `fontSize` = 18, `height` = 1.75.
   final TextStyle lg;
 
   /// The font size for extra large text.
   ///
   /// Defaults to:
   /// * Desktop — `fontSize` = 20, `height` = 1.75.
-  /// * Touch — `fontSize` = 22, `height` = 2.
+  /// * Touch — `fontSize` = 20, `height` = 1.75.
   final TextStyle xl;
 
   /// The font size for extra large text.
   ///
   /// Defaults to:
   /// * Desktop — `fontSize` = 22, `height` = 2.
-  /// * Touch — `fontSize` = 30, `height` = 2.25.
+  /// * Touch — `fontSize` = 28, `height` = 2.25.
   final TextStyle xl2;
 
   /// The font size for extra large text.
   ///
   /// Defaults to:
   /// * Desktop — `fontSize` = 30, `height` = 2.25.
-  /// * Touch — `fontSize` = 36, `height` = 2.5.
+  /// * Touch — `fontSize` = 34, `height` = 2.5.
   final TextStyle xl3;
 
   /// The font size for extra large text.
   ///
   /// Defaults to:
   /// * Desktop — `fontSize` = 36, `height` = 2.5.
-  /// * Touch — `fontSize` = 48, `height` = 1.
+  /// * Touch — `fontSize` = 46, `height` = 1.
   final TextStyle xl4;
 
   /// The font size for extra large text.
   ///
   /// Defaults to:
   /// * Desktop — `fontSize` = 48, `height` = 1.
-  /// * Touch — `fontSize` = 60, `height` = 1.
+  /// * Touch — `fontSize` = 58, `height` = 1.
   final TextStyle xl5;
 
   /// The font size for extra large text.
   ///
   /// Defaults to:
   /// * Desktop — `fontSize` = 60, `height` = 1.
-  /// * Touch — `fontSize` = 72, `height` = 1.
+  /// * Touch — `fontSize` = 70, `height` = 1.
   final TextStyle xl6;
 
   /// The font size for extra large text.
   ///
   /// Defaults to:
   /// * Desktop — `fontSize` = 72, `height` = 1.
-  /// * Touch — `fontSize` = 96, `height` = 1.
+  /// * Touch — `fontSize` = 94, `height` = 1.
   final TextStyle xl7;
 
   /// The font size for extra large text.
   ///
   /// Defaults to:
   /// * Desktop — `fontSize` = 96, `height` = 1.
-  /// * Touch — `fontSize` = 108, `height` = 1.
+  /// * Touch — `fontSize` = 106, `height` = 1.
   final TextStyle xl8;
 
   final Map<Object, FScalableExtension<dynamic>> _extensions;
@@ -270,7 +270,7 @@ final class FTypeface extends FScalableExtension<FTypeface> with Diagnosticable 
            TextStyle(
              fontFamily: fontFamily,
              fontFamilyFallback: fontFamilyFallback,
-             fontSize: 10,
+             fontSize: 8,
              height: 1,
              leadingDistribution: .even,
            ),
@@ -279,7 +279,7 @@ final class FTypeface extends FScalableExtension<FTypeface> with Diagnosticable 
            TextStyle(
              fontFamily: fontFamily,
              fontFamilyFallback: fontFamilyFallback,
-             fontSize: 12,
+             fontSize: 10,
              height: 1,
              leadingDistribution: .even,
            ),
@@ -288,7 +288,7 @@ final class FTypeface extends FScalableExtension<FTypeface> with Diagnosticable 
            TextStyle(
              fontFamily: fontFamily,
              fontFamilyFallback: fontFamilyFallback,
-             fontSize: 14,
+             fontSize: 12,
              height: 1.25,
              leadingDistribution: .even,
            ),
@@ -297,7 +297,7 @@ final class FTypeface extends FScalableExtension<FTypeface> with Diagnosticable 
            TextStyle(
              fontFamily: fontFamily,
              fontFamilyFallback: fontFamilyFallback,
-             fontSize: 16,
+             fontSize: 14,
              height: 1.5,
              leadingDistribution: .even,
            ),
@@ -306,8 +306,8 @@ final class FTypeface extends FScalableExtension<FTypeface> with Diagnosticable 
            TextStyle(
              fontFamily: fontFamily,
              fontFamilyFallback: fontFamilyFallback,
-             fontSize: 18,
-             height: 1.75,
+             fontSize: 16,
+             height: 1.5,
              leadingDistribution: .even,
            ),
        lg =
@@ -315,7 +315,7 @@ final class FTypeface extends FScalableExtension<FTypeface> with Diagnosticable 
            TextStyle(
              fontFamily: fontFamily,
              fontFamilyFallback: fontFamilyFallback,
-             fontSize: 20,
+             fontSize: 18,
              height: 1.75,
              leadingDistribution: .even,
            ),
@@ -324,8 +324,8 @@ final class FTypeface extends FScalableExtension<FTypeface> with Diagnosticable 
            TextStyle(
              fontFamily: fontFamily,
              fontFamilyFallback: fontFamilyFallback,
-             fontSize: 22,
-             height: 2,
+             fontSize: 20,
+             height: 1.75,
              leadingDistribution: .even,
            ),
        xl2 =
@@ -333,7 +333,7 @@ final class FTypeface extends FScalableExtension<FTypeface> with Diagnosticable 
            TextStyle(
              fontFamily: fontFamily,
              fontFamilyFallback: fontFamilyFallback,
-             fontSize: 30,
+             fontSize: 28,
              height: 2.25,
              leadingDistribution: .even,
            ),
@@ -342,7 +342,7 @@ final class FTypeface extends FScalableExtension<FTypeface> with Diagnosticable 
            TextStyle(
              fontFamily: fontFamily,
              fontFamilyFallback: fontFamilyFallback,
-             fontSize: 36,
+             fontSize: 34,
              height: 2.5,
              leadingDistribution: .even,
            ),
@@ -351,7 +351,7 @@ final class FTypeface extends FScalableExtension<FTypeface> with Diagnosticable 
            TextStyle(
              fontFamily: fontFamily,
              fontFamilyFallback: fontFamilyFallback,
-             fontSize: 48,
+             fontSize: 46,
              height: 1,
              leadingDistribution: .even,
            ),
@@ -360,7 +360,7 @@ final class FTypeface extends FScalableExtension<FTypeface> with Diagnosticable 
            TextStyle(
              fontFamily: fontFamily,
              fontFamilyFallback: fontFamilyFallback,
-             fontSize: 60,
+             fontSize: 58,
              height: 1,
              leadingDistribution: .even,
            ),
@@ -369,7 +369,7 @@ final class FTypeface extends FScalableExtension<FTypeface> with Diagnosticable 
            TextStyle(
              fontFamily: fontFamily,
              fontFamilyFallback: fontFamilyFallback,
-             fontSize: 72,
+             fontSize: 70,
              height: 1,
              leadingDistribution: .even,
            ),
@@ -378,7 +378,7 @@ final class FTypeface extends FScalableExtension<FTypeface> with Diagnosticable 
            TextStyle(
              fontFamily: fontFamily,
              fontFamilyFallback: fontFamilyFallback,
-             fontSize: 96,
+             fontSize: 94,
              height: 1,
              leadingDistribution: .even,
            ),
@@ -387,7 +387,7 @@ final class FTypeface extends FScalableExtension<FTypeface> with Diagnosticable 
            TextStyle(
              fontFamily: fontFamily,
              fontFamilyFallback: fontFamilyFallback,
-             fontSize: 108,
+             fontSize: 106,
              height: 1,
              leadingDistribution: .even,
            ),
@@ -411,7 +411,7 @@ final class FTypeface extends FScalableExtension<FTypeface> with Diagnosticable 
           color: color,
           fontFamily: fontFamily,
           fontFamilyFallback: fontFamilyFallback,
-          fontSize: 10,
+          fontSize: 8,
           height: 1,
           leadingDistribution: .even,
         ),
@@ -419,7 +419,7 @@ final class FTypeface extends FScalableExtension<FTypeface> with Diagnosticable 
           color: color,
           fontFamily: fontFamily,
           fontFamilyFallback: fontFamilyFallback,
-          fontSize: 12,
+          fontSize: 10,
           height: 1,
           leadingDistribution: .even,
         ),
@@ -427,7 +427,7 @@ final class FTypeface extends FScalableExtension<FTypeface> with Diagnosticable 
           color: color,
           fontFamily: fontFamily,
           fontFamilyFallback: fontFamilyFallback,
-          fontSize: 14,
+          fontSize: 12,
           height: 1.25,
           leadingDistribution: .even,
         ),
@@ -435,7 +435,7 @@ final class FTypeface extends FScalableExtension<FTypeface> with Diagnosticable 
           color: color,
           fontFamily: fontFamily,
           fontFamilyFallback: fontFamilyFallback,
-          fontSize: 16,
+          fontSize: 14,
           height: 1.5,
           leadingDistribution: .even,
         ),
@@ -443,15 +443,15 @@ final class FTypeface extends FScalableExtension<FTypeface> with Diagnosticable 
           color: color,
           fontFamily: fontFamily,
           fontFamilyFallback: fontFamilyFallback,
-          fontSize: 18,
-          height: 1.75,
+          fontSize: 16,
+          height: 1.5,
           leadingDistribution: .even,
         ),
         lg: TextStyle(
           color: color,
           fontFamily: fontFamily,
           fontFamilyFallback: fontFamilyFallback,
-          fontSize: 20,
+          fontSize: 18,
           height: 1.75,
           leadingDistribution: .even,
         ),
@@ -459,15 +459,15 @@ final class FTypeface extends FScalableExtension<FTypeface> with Diagnosticable 
           color: color,
           fontFamily: fontFamily,
           fontFamilyFallback: fontFamilyFallback,
-          fontSize: 22,
-          height: 2,
+          fontSize: 20,
+          height: 1.75,
           leadingDistribution: .even,
         ),
         xl2: TextStyle(
           color: color,
           fontFamily: fontFamily,
           fontFamilyFallback: fontFamilyFallback,
-          fontSize: 30,
+          fontSize: 28,
           height: 2.25,
           leadingDistribution: .even,
         ),
@@ -475,7 +475,7 @@ final class FTypeface extends FScalableExtension<FTypeface> with Diagnosticable 
           color: color,
           fontFamily: fontFamily,
           fontFamilyFallback: fontFamilyFallback,
-          fontSize: 36,
+          fontSize: 34,
           height: 2.5,
           leadingDistribution: .even,
         ),
@@ -483,7 +483,7 @@ final class FTypeface extends FScalableExtension<FTypeface> with Diagnosticable 
           color: color,
           fontFamily: fontFamily,
           fontFamilyFallback: fontFamilyFallback,
-          fontSize: 48,
+          fontSize: 46,
           height: 1,
           leadingDistribution: .even,
         ),
@@ -491,7 +491,7 @@ final class FTypeface extends FScalableExtension<FTypeface> with Diagnosticable 
           color: color,
           fontFamily: fontFamily,
           fontFamilyFallback: fontFamilyFallback,
-          fontSize: 60,
+          fontSize: 58,
           height: 1,
           leadingDistribution: .even,
         ),
@@ -499,7 +499,7 @@ final class FTypeface extends FScalableExtension<FTypeface> with Diagnosticable 
           color: color,
           fontFamily: fontFamily,
           fontFamilyFallback: fontFamilyFallback,
-          fontSize: 72,
+          fontSize: 70,
           height: 1,
           leadingDistribution: .even,
         ),
@@ -507,7 +507,7 @@ final class FTypeface extends FScalableExtension<FTypeface> with Diagnosticable 
           color: color,
           fontFamily: fontFamily,
           fontFamilyFallback: fontFamilyFallback,
-          fontSize: 96,
+          fontSize: 94,
           height: 1,
           leadingDistribution: .even,
         ),
@@ -515,7 +515,7 @@ final class FTypeface extends FScalableExtension<FTypeface> with Diagnosticable 
           color: color,
           fontFamily: fontFamily,
           fontFamilyFallback: fontFamilyFallback,
-          fontSize: 108,
+          fontSize: 106,
           height: 1,
           leadingDistribution: .even,
         ),

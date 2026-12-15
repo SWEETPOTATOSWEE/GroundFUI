@@ -247,9 +247,10 @@ class FBottomNavigationBarStyle with Diagnosticable, _$FBottomNavigationBarStyle
   /// Creates a [FBottomNavigationBarStyle] that inherits its properties.
   FBottomNavigationBarStyle.inherit({required FColors colors, required FTypography typography, required FStyle style})
     : this(
-        decoration: BoxDecoration(
-          border: Border(
-            top: BorderSide(color: colors.border, width: style.borderWidth),
+        decoration: ShapeDecoration(
+          shape: FG2SquircleBorder(
+            side: BorderSide(color: colors.border, width: style.borderWidth),
+            borderRadius: .vertical(top: style.borderRadius.xl.topLeft),
           ),
           color: colors.background,
         ),

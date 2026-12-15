@@ -95,7 +95,7 @@ extension type FCalendarMonthStyles(
   }) {
     final base = FCalendarMonthStyle(
       textStyle: typography.body.sm.copyWith(color: colors.foreground),
-      decoration: ShapeDecoration(shape: RoundedSuperellipseBorder(borderRadius: style.borderRadius.md)),
+      decoration: ShapeDecoration(shape: FG2SquircleBorder(borderRadius: style.borderRadius.md)),
     );
 
     final focused = BorderSide(color: colors.primary, width: style.borderWidth);
@@ -106,14 +106,14 @@ extension type FCalendarMonthStyles(
         variants: {
           [.focused]: .delta(
             decoration: .shapeDelta(
-              shape: RoundedSuperellipseBorder(side: focused, borderRadius: style.borderRadius.md),
+              shape: FG2SquircleBorder(side: focused, borderRadius: style.borderRadius.md),
             ),
           ),
           [.focused.and(.hovered), .focused.and(.pressed)]: .delta(
             textStyle: .delta(color: colors.secondaryForeground),
             decoration: .shapeDelta(
               color: colors.secondary,
-              shape: RoundedSuperellipseBorder(side: focused, borderRadius: style.borderRadius.md),
+              shape: FG2SquircleBorder(side: focused, borderRadius: style.borderRadius.md),
             ),
           ),
           [.hovered, .pressed]: .delta(
@@ -131,14 +131,14 @@ extension type FCalendarMonthStyles(
           [.today.and(.focused)]: .delta(
             textStyle: .delta(decoration: () => .underline),
             decoration: .shapeDelta(
-              shape: RoundedSuperellipseBorder(side: focused, borderRadius: style.borderRadius.md),
+              shape: FG2SquircleBorder(side: focused, borderRadius: style.borderRadius.md),
             ),
           ),
           [.today.and(.focused).and(.hovered), .today.and(.focused).and(.pressed)]: .delta(
             textStyle: .delta(color: colors.secondaryForeground, decoration: () => .underline),
             decoration: .shapeDelta(
               color: colors.secondary,
-              shape: RoundedSuperellipseBorder(side: focused, borderRadius: style.borderRadius.md),
+              shape: FG2SquircleBorder(side: focused, borderRadius: style.borderRadius.md),
             ),
           ),
           [.today.and(.disabled)]: .delta(

@@ -213,7 +213,7 @@ class _Track extends StatelessWidget {
 
     return DecoratedBox(
       decoration: ShapeDecoration(
-        shape: RoundedSuperellipseBorder(borderRadius: style.borderRadius),
+        shape: FG2SquircleBorder(borderRadius: style.borderRadius),
         color: style.inactiveColor.resolve(variants),
       ),
       child: SizedBox(
@@ -257,7 +257,7 @@ class ActiveTrack extends StatelessWidget {
       offset: pixels.min,
       child: DecoratedBox(
         decoration: ShapeDecoration(
-          shape: RoundedSuperellipseBorder(borderRadius: style.borderRadius),
+          shape: FG2SquircleBorder(borderRadius: style.borderRadius),
           color: style.activeColor.resolve(variants),
         ),
         child: SizedBox(height: height, width: width),

@@ -63,6 +63,7 @@ class PasswordFormField extends StatelessWidget with FFormFieldProperties<String
       builder: (state) => PasswordField(
         controller: controller,
         properties: PasswordFieldProperties(
+          variant: properties.variant,
           size: properties.size,
           style: properties.style,
           builder: properties.builder,

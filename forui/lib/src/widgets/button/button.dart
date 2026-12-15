@@ -352,7 +352,7 @@ extension type FButtonStyles(
       touch: touch,
       decoration: (radius) => .from(
         ShapeDecoration(
-          shape: RoundedSuperellipseBorder(borderRadius: radius),
+          shape: FG2PillBorder(borderRadius: radius),
           color: colors.primary,
         ),
         variants: {
@@ -379,7 +379,7 @@ extension type FButtonStyles(
             touch: touch,
             decoration: (radius) => .from(
               ShapeDecoration(
-                shape: RoundedSuperellipseBorder(borderRadius: radius),
+                shape: FG2PillBorder(borderRadius: radius),
                 color: colors.secondary,
               ),
               variants: {
@@ -400,7 +400,7 @@ extension type FButtonStyles(
             touch: touch,
             decoration: (radius) => .from(
               ShapeDecoration(
-                shape: RoundedSuperellipseBorder(borderRadius: radius),
+                shape: FG2PillBorder(borderRadius: radius),
                 color: colors.destructive.withValues(alpha: colors.brightness == .light ? 0.1 : 0.2),
               ),
               variants: {
@@ -429,7 +429,7 @@ extension type FButtonStyles(
             touch: touch,
             decoration: (radius) => .from(
               ShapeDecoration(
-                shape: RoundedSuperellipseBorder(
+                shape: FG2PillBorder(
                   side: BorderSide(color: colors.border, width: style.borderWidth),
                   borderRadius: radius,
                 ),
@@ -452,7 +452,7 @@ extension type FButtonStyles(
             style: style,
             touch: touch,
             decoration: (radius) => .from(
-              ShapeDecoration(shape: RoundedSuperellipseBorder(borderRadius: radius)),
+              ShapeDecoration(shape: FG2PillBorder(borderRadius: radius)),
               variants: {
                 [.hovered, .pressed]: .shapeDelta(color: colors.secondary),
                 //
@@ -511,10 +511,10 @@ extension type FButtonSizeStyles(
         style: style,
         foregroundColor: foregroundColor,
         disabledForegroundColor: disabledForegroundColor,
-        decoration: decoration(style.borderRadius.md),
+        decoration: decoration(style.borderRadius.pill),
         textStyle: typography.body.sm,
         contentConstraints: const BoxConstraints(minWidth: 44, minHeight: 44),
-        contentPadding: const .symmetric(horizontal: 12, vertical: 14),
+        contentPadding: const .symmetric(horizontal: 20, vertical: 14),
         contentSpacing: 6,
         iconConstraints: const BoxConstraints(minWidth: 44, minHeight: 44),
         iconSize: typography.body.md.fontSize ?? 18,
@@ -529,10 +529,10 @@ extension type FButtonSizeStyles(
               style: style,
               foregroundColor: foregroundColor,
               disabledForegroundColor: disabledForegroundColor,
-              decoration: decoration(style.borderRadius.sm),
+              decoration: decoration(style.borderRadius.pill),
               textStyle: typography.body.xs,
               contentConstraints: const BoxConstraints(minWidth: 32, minHeight: 32),
-              contentPadding: const .symmetric(horizontal: 10, vertical: 9),
+              contentPadding: const .symmetric(horizontal: 14, vertical: 9),
               contentSpacing: 4,
               iconConstraints: const BoxConstraints(minWidth: 32, minHeight: 32),
               iconSize: typography.body.sm.fontSize ?? 16,
@@ -542,10 +542,10 @@ extension type FButtonSizeStyles(
               style: style,
               foregroundColor: foregroundColor,
               disabledForegroundColor: disabledForegroundColor,
-              decoration: decoration(style.borderRadius.md),
+              decoration: decoration(style.borderRadius.pill),
               textStyle: typography.body.sm,
               contentConstraints: const BoxConstraints(minWidth: 40, minHeight: 40),
-              contentPadding: const .symmetric(horizontal: 12, vertical: 12),
+              contentPadding: const .symmetric(horizontal: 18, vertical: 12),
               contentSpacing: 4,
               iconConstraints: const BoxConstraints(minWidth: 40, minHeight: 40),
               iconSize: typography.body.md.fontSize ?? 18,
@@ -556,10 +556,10 @@ extension type FButtonSizeStyles(
               style: style,
               foregroundColor: foregroundColor,
               disabledForegroundColor: disabledForegroundColor,
-              decoration: decoration(style.borderRadius.md),
+              decoration: decoration(style.borderRadius.pill),
               textStyle: typography.body.sm,
               contentConstraints: const BoxConstraints(minWidth: 48, minHeight: 48),
-              contentPadding: const .symmetric(horizontal: 12, vertical: 16),
+              contentPadding: const .symmetric(horizontal: 24, vertical: 16),
               contentSpacing: 6,
               iconConstraints: const BoxConstraints(minWidth: 48, minHeight: 48),
               iconSize: typography.body.lg.fontSize ?? 20,
@@ -573,10 +573,10 @@ extension type FButtonSizeStyles(
         style: style,
         foregroundColor: foregroundColor,
         disabledForegroundColor: disabledForegroundColor,
-        decoration: decoration(style.borderRadius.md),
+        decoration: decoration(style.borderRadius.pill),
         textStyle: typography.body.sm,
         contentConstraints: const BoxConstraints(minWidth: 36, minHeight: 36),
-        contentPadding: const .symmetric(horizontal: 10, vertical: 11),
+        contentPadding: const .symmetric(horizontal: 18, vertical: 11),
         contentSpacing: 6,
         iconConstraints: const BoxConstraints(minWidth: 36, minHeight: 36),
         iconSize: typography.body.md.fontSize ?? 16,
@@ -591,10 +591,10 @@ extension type FButtonSizeStyles(
               style: style,
               foregroundColor: foregroundColor,
               disabledForegroundColor: disabledForegroundColor,
-              decoration: decoration(style.borderRadius.sm),
+              decoration: decoration(style.borderRadius.pill),
               textStyle: typography.body.xs,
               contentConstraints: const BoxConstraints(minWidth: 24, minHeight: 24),
-              contentPadding: const .symmetric(horizontal: 8, vertical: 6),
+              contentPadding: const .symmetric(horizontal: 12, vertical: 6),
               contentSpacing: 4,
               iconConstraints: const BoxConstraints(minWidth: 24, minHeight: 24),
               iconSize: typography.body.sm.fontSize ?? 14,
@@ -604,10 +604,10 @@ extension type FButtonSizeStyles(
               style: style,
               foregroundColor: foregroundColor,
               disabledForegroundColor: disabledForegroundColor,
-              decoration: decoration(style.borderRadius.md),
+              decoration: decoration(style.borderRadius.pill),
               textStyle: typography.body.sm,
               contentConstraints: const BoxConstraints(minWidth: 32, minHeight: 32),
-              contentPadding: const .symmetric(horizontal: 10, vertical: 9),
+              contentPadding: const .symmetric(horizontal: 16, vertical: 9),
               contentSpacing: 4,
               iconConstraints: const BoxConstraints(minWidth: 32, minHeight: 32),
               iconSize: typography.body.md.fontSize ?? 16,
@@ -618,10 +618,10 @@ extension type FButtonSizeStyles(
               style: style,
               foregroundColor: foregroundColor,
               disabledForegroundColor: disabledForegroundColor,
-              decoration: decoration(style.borderRadius.md),
+              decoration: decoration(style.borderRadius.pill),
               textStyle: typography.body.sm,
               contentConstraints: const BoxConstraints(minWidth: 40, minHeight: 40),
-              contentPadding: const .symmetric(horizontal: 10, vertical: 13),
+              contentPadding: const .symmetric(horizontal: 22, vertical: 13),
               contentSpacing: 6,
               iconConstraints: const BoxConstraints(minWidth: 40, minHeight: 40),
               iconSize: typography.body.lg.fontSize ?? 18,

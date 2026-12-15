@@ -184,15 +184,15 @@ class FLineCalendarStyle with Diagnosticable, _$FLineCalendarStyleFunctions {
     required FTypography typography,
     required FStyle style,
   }) {
-    final focusedShape = RoundedSuperellipseBorder(
+    final focusedShape = FG2SquircleBorder(
       side: BorderSide(color: colors.primary, width: style.borderWidth),
-      borderRadius: style.borderRadius.md,
+      borderRadius: style.borderRadius.lg,
     );
 
     return .new(
       decoration: FVariants.from(
         ShapeDecoration(
-          shape: RoundedSuperellipseBorder(borderRadius: style.borderRadius.md),
+          shape: FG2SquircleBorder(borderRadius: style.borderRadius.lg),
           color: colors.card,
         ),
         variants: {
@@ -208,12 +208,12 @@ class FLineCalendarStyle with Diagnosticable, _$FLineCalendarStyleFunctions {
           ),
           //
           [.selected]: .shapeDelta(
-            shape: RoundedSuperellipseBorder(borderRadius: style.borderRadius.md),
+            shape: FG2SquircleBorder(borderRadius: style.borderRadius.lg),
             color: colors.primary,
           ),
           [.selected.and(.focused)]: .shapeDelta(color: colors.primary, shape: focusedShape),
           [.selected.and(.hovered), .selected.and(.pressed)]: .shapeDelta(
-            shape: RoundedSuperellipseBorder(borderRadius: style.borderRadius.md),
+            shape: FG2SquircleBorder(borderRadius: style.borderRadius.lg),
             color: colors.hover(colors.primary),
           ),
           [.selected.and(.hovered).and(.focused), .selected.and(.pressed).and(.focused)]: .shapeDelta(

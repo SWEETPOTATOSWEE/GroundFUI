@@ -32,6 +32,7 @@ class FTextFormField extends StatelessWidget with FFormFieldProperties<String> {
   static Widget password({
     FTextFieldControl control = const .managed(),
     FObscureTextControl obscureTextControl = const .managed(),
+    FTextFieldStyleVariant variant = .outline,
     FTextFieldSizeVariant size = .md,
     FTextFieldStyleDelta style = const .context(),
     FFieldBuilder<FTextFieldStyle> builder = FTextField.defaultBuilder,
@@ -102,6 +103,7 @@ class FTextFormField extends StatelessWidget with FFormFieldProperties<String> {
   }) => PasswordFormField(
     control: control,
     properties: PasswordFieldProperties(
+      variant: variant,
       size: size,
       style: style,
       builder: builder,
@@ -176,6 +178,9 @@ class FTextFormField extends StatelessWidget with FFormFieldProperties<String> {
 
   /// {@macro forui.text_field.control}
   final FTextFieldControl control;
+
+  /// {@macro forui.text_field.variant}
+  final FTextFieldStyleVariant variant;
 
   /// {@macro forui.text_field.size}
   final FTextFieldSizeVariant size;
@@ -385,6 +390,7 @@ class FTextFormField extends StatelessWidget with FFormFieldProperties<String> {
   /// Creates a [FTextFormField].
   const FTextFormField({
     this.control = const .managed(),
+    this.variant = .outline,
     this.size = .md,
     this.style = const .context(),
     this.builder = FTextField.defaultBuilder,
@@ -458,6 +464,7 @@ class FTextFormField extends StatelessWidget with FFormFieldProperties<String> {
   /// Creates a [FTextFormField] configured for emails.
   const FTextFormField.email({
     this.control = const .managed(),
+    this.variant = .outline,
     this.size = .md,
     this.style = const .context(),
     this.builder = FTextField.defaultBuilder,
@@ -535,6 +542,7 @@ class FTextFormField extends StatelessWidget with FFormFieldProperties<String> {
   /// [maxLines].
   const FTextFormField.multiline({
     this.control = const .managed(),
+    this.variant = .outline,
     this.size = .md,
     this.style = const .context(),
     this.builder = FTextField.defaultBuilder,
@@ -621,6 +629,7 @@ class FTextFormField extends StatelessWidget with FFormFieldProperties<String> {
       restorationId: restorationId,
       builder: (state) => Input(
         controller: controller,
+        variant: variant,
         size: size,
         style: style,
         builder: builder,
@@ -694,6 +703,7 @@ class FTextFormField extends StatelessWidget with FFormFieldProperties<String> {
     super.debugFillProperties(properties);
     properties
       ..add(DiagnosticsProperty('control', control))
+      ..add(EnumProperty('variant', variant))
       ..add(DiagnosticsProperty('size', size))
       ..add(DiagnosticsProperty('style', style))
       ..add(ObjectFlagProperty.has('builder', builder))

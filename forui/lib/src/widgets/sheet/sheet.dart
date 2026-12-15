@@ -110,6 +110,14 @@ class _SheetState extends State<Sheet> with SingleTickerProviderStateMixin {
   Widget build(BuildContext context) {
     assert(debugCheckHasMediaQuery(context));
 
+    final xlRadius = context.theme.style.borderRadius.xl.topLeft;
+    final sheetBorderRadius = switch (widget.side) {
+      FLayout.btt => BorderRadius.vertical(top: xlRadius),
+      FLayout.ttb => BorderRadius.vertical(bottom: xlRadius),
+      FLayout.ltr => BorderRadius.horizontal(right: xlRadius),
+      FLayout.rtl => BorderRadius.horizontal(left: xlRadius),
+    };
+
     Widget sheet = DisplayFeatureSubScreen(
       anchorPoint: widget.anchorPoint,
       child: Align(
@@ -131,7 +139,10 @@ class _SheetState extends State<Sheet> with SingleTickerProviderStateMixin {
               }
               return false;
             },
-            child: widget.builder(context),
+            child: ClipPath(
+              clipper: ShapeBorderClipper(shape: FG2SquircleBorder(borderRadius: sheetBorderRadius)),
+              child: widget.builder(context),
+            ),
           ),
         ),
       ),

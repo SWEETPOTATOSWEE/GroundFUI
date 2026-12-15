@@ -161,11 +161,11 @@ class FDeterminateProgressStyle with Diagnosticable, _$FDeterminateProgressStyle
   FDeterminateProgressStyle.inherit({required FColors colors, required FStyle style})
     : this(
         trackDecoration: ShapeDecoration(
-          shape: RoundedSuperellipseBorder(borderRadius: style.borderRadius.pill),
+          shape: FG2PillBorder(borderRadius: style.borderRadius.pill),
           color: colors.muted,
         ),
         fillDecoration: ShapeDecoration(
-          shape: RoundedSuperellipseBorder(borderRadius: style.borderRadius.pill),
+          shape: FG2PillBorder(borderRadius: style.borderRadius.pill),
           color: colors.primary,
         ),
       );

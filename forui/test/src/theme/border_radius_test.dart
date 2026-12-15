@@ -9,14 +9,14 @@ void main() {
     test('default constructor', () {
       const borderRadius = FBorderRadius();
 
-      expect(borderRadius.xs2, const BorderRadius.all(.circular(4)));
-      expect(borderRadius.xs, const BorderRadius.all(.circular(6)));
-      expect(borderRadius.sm, const BorderRadius.all(.circular(8)));
-      expect(borderRadius.md, const BorderRadius.all(.circular(10)));
-      expect(borderRadius.lg, const BorderRadius.all(.circular(14)));
-      expect(borderRadius.xl, const BorderRadius.all(.circular(18)));
-      expect(borderRadius.xl2, const BorderRadius.all(.circular(22)));
-      expect(borderRadius.xl3, const BorderRadius.all(.circular(26)));
+      expect(borderRadius.xs2, const BorderRadius.all(.circular(8)));
+      expect(borderRadius.xs, const BorderRadius.all(.circular(12)));
+      expect(borderRadius.sm, const BorderRadius.all(.circular(16)));
+      expect(borderRadius.md, const BorderRadius.all(.circular(20)));
+      expect(borderRadius.lg, const BorderRadius.all(.circular(28)));
+      expect(borderRadius.xl, const BorderRadius.all(.circular(36)));
+      expect(borderRadius.xl2, const BorderRadius.all(.circular(44)));
+      expect(borderRadius.xl3, const BorderRadius.all(.circular(52)));
       expect(borderRadius.pill, const BorderRadius.all(.circular(100)));
     });
 

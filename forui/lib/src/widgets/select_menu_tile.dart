@@ -612,6 +612,7 @@ class _FSelectMenuTileState<T> extends State<FSelectMenuTile<T>> with TickerProv
           key: GlobalObjectKey(_controller._popover),
           control: .managed(controller: _controller._popover),
           style: menuStyle,
+          popoverClipBehavior: .antiAlias,
           constraints: FPortalConstraints(maxWidth: menuStyle.maxWidth),
           popoverAnchor: widget.menuAnchor,
           childAnchor: widget.tileAnchor,

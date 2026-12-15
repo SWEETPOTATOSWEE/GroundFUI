@@ -281,21 +281,21 @@ class FToastStyle with Diagnosticable, _$FToastStyleFunctions {
         color: colors.mutedForeground,
         overflow: TextOverflow.ellipsis,
       );
-      padding = const EdgeInsets.symmetric(horizontal: 16, vertical: 14);
+      padding = const EdgeInsets.symmetric(horizontal: 24, vertical: 14);
     } else {
       titleSpacing = 2;
       descriptionTextStyle = typography.body.sm.copyWith(
         color: colors.mutedForeground,
         overflow: TextOverflow.ellipsis,
       );
-      padding = const EdgeInsets.symmetric(horizontal: 16, vertical: 12);
+      padding = const EdgeInsets.symmetric(horizontal: 22, vertical: 12);
     }
 
     return FToastStyle(
       decoration: ShapeDecoration(
-        shape: RoundedSuperellipseBorder(
+        shape: FG2PillBorder(
           side: BorderSide(color: colors.border, width: style.borderWidth),
-          borderRadius: style.borderRadius.md,
+          borderRadius: style.borderRadius.pill,
         ),
         color: colors.card,
       ),

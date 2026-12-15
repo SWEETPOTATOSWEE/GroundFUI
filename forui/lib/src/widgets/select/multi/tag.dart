@@ -217,17 +217,17 @@ class FMultiSelectTagStyle with Diagnosticable, _$FMultiSelectTagStyleFunctions 
   }) => FMultiSelectTagStyle(
     decoration: FVariants(
       ShapeDecoration(
-        shape: RoundedSuperellipseBorder(borderRadius: borderRadius),
+        shape: FG2PillBorder(borderRadius: borderRadius),
         color: colors.secondary,
       ),
       variants: {
         [.hovered, .pressed]: ShapeDecoration(
-          shape: RoundedSuperellipseBorder(borderRadius: borderRadius),
+          shape: FG2PillBorder(borderRadius: borderRadius),
           color: colors.hover(colors.secondary),
         ),
         //
         [.disabled]: ShapeDecoration(
-          shape: RoundedSuperellipseBorder(borderRadius: borderRadius),
+          shape: FG2PillBorder(borderRadius: borderRadius),
           color: colors.disable(colors.secondary),
         ),
       },

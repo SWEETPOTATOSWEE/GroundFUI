@@ -175,9 +175,9 @@ extension type FAlertStyles(FVariants<FAlertVariantConstraint, FAlertVariant, FA
       titleTextStyle: typography.display.sm.copyWith(fontWeight: .w500, color: colors.foreground),
       subtitleTextStyle: (touch ? typography.body.xs : typography.body.sm).copyWith(color: colors.mutedForeground),
       decoration: ShapeDecoration(
-        shape: RoundedSuperellipseBorder(
+        shape: FG2SquircleBorder(
           side: BorderSide(color: colors.border, width: style.borderWidth),
-          borderRadius: style.borderRadius.md,
+          borderRadius: style.borderRadius.lg,
         ),
         color: colors.card,
       ),
@@ -233,6 +233,6 @@ final class FAlertStyle with Diagnosticable, _$FAlertStyleFunctions {
     required this.iconStyle,
     required this.titleTextStyle,
     required this.subtitleTextStyle,
-    this.padding = const .symmetric(horizontal: 16, vertical: 12),
+    this.padding = const .symmetric(horizontal: 22, vertical: 14),
   });
 }

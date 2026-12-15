@@ -72,7 +72,7 @@ class FPaginationStyle with Diagnosticable, _$FPaginationStyleFunctions {
            },
          ),
          itemDecoration: FVariants.from(
-           ShapeDecoration(shape: RoundedSuperellipseBorder(borderRadius: style.borderRadius.md)),
+           const ShapeDecoration(shape: CircleBorder()),
            variants: {
              [.hovered, .pressed]: .shapeDelta(color: colors.secondary),
              //
@@ -91,7 +91,7 @@ class FPaginationStyle with Diagnosticable, _$FPaginationStyleFunctions {
          ellipsisTextStyle: typography.body.sm.copyWith(color: colors.foreground),
          actionTappableStyle: style.tappableStyle,
          pageTappableStyle: style.tappableStyle,
-         focusedOutlineStyle: style.focusedOutlineStyle,
+         focusedOutlineStyle: style.focusedOutlineStyle.copyWith(borderRadius: style.borderRadius.pill),
          itemConstraints: touch
              ? const .tightFor(width: 44.0, height: 44.0)
              : const .tightFor(width: 32.0, height: 32.0),

@@ -555,9 +555,9 @@ class FDialogStyle with Diagnosticable, _$FDialogStyleFunctions {
     required bool touch,
   }) => .new(
     decoration: ShapeDecoration(
-      shape: RoundedSuperellipseBorder(
+      shape: FG2SquircleBorder(
         side: BorderSide(color: colors.border, width: style.borderWidth),
-        borderRadius: style.borderRadius.md,
+        borderRadius: style.borderRadius.xl,
       ),
       color: colors.card,
     ),

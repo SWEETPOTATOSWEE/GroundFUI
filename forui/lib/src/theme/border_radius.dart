@@ -5,28 +5,28 @@ import 'package:meta/meta.dart';
 
 /// Tokens for the various border radius sizes.
 final class FBorderRadius with Diagnosticable {
-  /// The extra-extra-small border radius. Defaults to 4px.
+  /// The extra-extra-small border radius. Defaults to 8px.
   final BorderRadius xs2;
 
-  /// The extra-small border radius. Defaults to 6px.
+  /// The extra-small border radius. Defaults to 12px.
   final BorderRadius xs;
 
-  /// The small border radius. Defaults to 8px.
+  /// The small border radius. Defaults to 16px.
   final BorderRadius sm;
 
-  /// The medium border radius. Defaults to 10px.
+  /// The medium border radius. Defaults to 20px.
   final BorderRadius md;
 
-  /// The large border radius. Defaults to 14px.
+  /// The large border radius. Defaults to 28px.
   final BorderRadius lg;
 
-  /// The extra-large border radius. Defaults to 18px.
+  /// The extra-large border radius. Defaults to 36px.
   final BorderRadius xl;
 
-  /// The extra-large border radius. Defaults to 22px.
+  /// The extra-large border radius. Defaults to 44px.
   final BorderRadius xl2;
 
-  /// The extra-large border radius. Defaults to 26px.
+  /// The extra-large border radius. Defaults to 52px.
   final BorderRadius xl3;
 
   /// The pill border radius. Defaults to 100px.
@@ -34,14 +34,14 @@ final class FBorderRadius with Diagnosticable {
 
   /// Creates an [FBorderRadius].
   const FBorderRadius({
-    this.xs2 = const .all(.circular(4)),
-    this.xs = const .all(.circular(6)),
-    this.sm = const .all(.circular(8)),
-    this.md = const .all(.circular(10)),
-    this.lg = const .all(.circular(14)),
-    this.xl = const .all(.circular(18)),
-    this.xl2 = const .all(.circular(22)),
-    this.xl3 = const .all(.circular(26)),
+    this.xs2 = const .all(.circular(8)),
+    this.xs = const .all(.circular(12)),
+    this.sm = const .all(.circular(16)),
+    this.md = const .all(.circular(20)),
+    this.lg = const .all(.circular(28)),
+    this.xl = const .all(.circular(36)),
+    this.xl2 = const .all(.circular(44)),
+    this.xl3 = const .all(.circular(52)),
     this.pill = const .all(.circular(100)),
   });
 

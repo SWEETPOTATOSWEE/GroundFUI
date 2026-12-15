@@ -200,7 +200,8 @@ extension Decorations on Decoration {
       BeveledRectangleBorder(:final borderRadius) ||
       ContinuousRectangleBorder(:final borderRadius) ||
       RoundedRectangleBorder(:final borderRadius) ||
-      RoundedSuperellipseBorder(:final borderRadius) => borderRadius,
+      RoundedSuperellipseBorder(:final borderRadius) ||
+      FG2SquircleBorder(:final borderRadius) => borderRadius,
       _ => null,
     },
     _ => null,

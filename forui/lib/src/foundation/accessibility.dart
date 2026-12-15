@@ -77,24 +77,30 @@ class FAccessibilityScope extends StatefulWidget {
   ///
   /// It is recommended to use the terser [FAccessibilityContext.accessibleNavigation] getter instead.
   @useResult
-  static bool accessibleNavigationOf(BuildContext context) => InheritedModel.inheritFrom<_AccessibilityScope>(
-    context,
-    aspect: _Aspect.accessibleNavigation,
-  )!.data.accessibleNavigation;
+  static bool accessibleNavigationOf(BuildContext context) =>
+      (InheritedModel.inheritFrom<_AccessibilityScope>(
+            context,
+            aspect: _Aspect.accessibleNavigation,
+          )?.data ??
+          _State._platform())
+          .accessibleNavigation;
 
   /// Returns [FAccessibility.motion] of the nearest [FAccessibilityScope] in the given [context].
   ///
   /// It is recommended to use the terser [FAccessibilityContext.motion] getter instead.
   @useResult
   static FAccessibilityMotion motionOf(BuildContext context) =>
-      InheritedModel.inheritFrom<_AccessibilityScope>(context, aspect: _Aspect.motion)!.data.motion;
+      (InheritedModel.inheritFrom<_AccessibilityScope>(context, aspect: _Aspect.motion)?.data ?? _State._platform())
+          .motion;
 
   /// Returns [FAccessibility.focusHighlight] of the nearest [FAccessibilityScope] in the given [context].
   ///
   /// It is recommended to use the terser [FAccessibilityContext.focusHighlight] getter instead.
   @useResult
   static bool focusHighlightOf(BuildContext context) =>
-      InheritedModel.inheritFrom<_AccessibilityScope>(context, aspect: _Aspect.focusHighlight)!.data.focusHighlight;
+      (InheritedModel.inheritFrom<_AccessibilityScope>(context, aspect: _Aspect.focusHighlight)?.data ??
+              _State._platform())
+          .focusHighlight;
 
   /// The features to expose. When null, the platform features are observed instead.
   final FAccessibility? data;

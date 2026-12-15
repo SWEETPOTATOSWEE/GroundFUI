@@ -393,9 +393,9 @@ class FTileStyle extends FItemStyle with Diagnosticable, _$FTileStyleFunctions {
         backgroundColor: .all(colors.card),
         contentDecoration: FVariants.from(
           ShapeDecoration(
-            shape: RoundedSuperellipseBorder(
+            shape: FG2SquircleBorder(
               side: BorderSide(color: colors.border, width: style.borderWidth),
-              borderRadius: style.borderRadius.md,
+              borderRadius: style.borderRadius.lg,
             ),
             color: colors.card,
           ),
@@ -424,7 +424,7 @@ class FTileStyle extends FItemStyle with Diagnosticable, _$FTileStyleFunctions {
           pressedExitDuration: const Duration(milliseconds: 25),
         ),
         focusedOutlineStyle: style.focusedOutlineStyle.copyWith(spacing: -style.borderWidth * 2),
-        shape: RoundedSuperellipseBorder(borderRadius: style.borderRadius.md),
+        shape: FG2SquircleBorder(borderRadius: style.borderRadius.lg),
       );
 }
 
@@ -437,8 +437,8 @@ class FTileContentStyle extends FItemContentStyle with _$FTileContentStyleFuncti
     required super.subtitleTextStyle,
     required super.detailsTextStyle,
     required super.suffixIconStyle,
-    super.suffixedPadding = const .fromSTEB(15, 14.5, 13, 14.5),
-    super.unsuffixedPadding = const .symmetric(horizontal: 15, vertical: 14.5),
+    super.suffixedPadding = const .fromSTEB(20, 14.5, 18, 14.5),
+    super.unsuffixedPadding = const .symmetric(horizontal: 20, vertical: 14.5),
     super.prefixIconSpacing = 10,
     super.titleSpacing = 3,
     super.middleSpacing = 4,
@@ -495,7 +495,7 @@ class FRawTileContentStyle extends FRawItemContentStyle with _$FRawTileContentSt
   FRawTileContentStyle({
     required super.prefixIconStyle,
     required super.childTextStyle,
-    super.padding = const .symmetric(horizontal: 15, vertical: 14.5),
+    super.padding = const .symmetric(horizontal: 20, vertical: 14.5),
     super.prefixIconSpacing = 10,
   });
 

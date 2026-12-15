@@ -173,7 +173,7 @@ class FButtonContentStyle with Diagnosticable, _$FButtonContentStyleFunctions {
     required this.iconStyle,
     required this.circularProgressStyle,
     this.constraints = const BoxConstraints(),
-    this.padding = const .symmetric(horizontal: 10, vertical: 11),
+    this.padding = const .symmetric(horizontal: 18, vertical: 11),
     this.spacing = 6,
   });
 }

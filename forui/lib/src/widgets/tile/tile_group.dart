@@ -453,9 +453,9 @@ class FTileGroupStyle extends FLabelStyle with _$FTileGroupStyleFunctions {
     required FHapticFeedback hapticFeedback,
   }) => .new(
     decoration: ShapeDecoration(
-      shape: RoundedSuperellipseBorder(
+      shape: FG2SquircleBorder(
         side: BorderSide(color: colors.border, width: style.borderWidth),
-        borderRadius: style.borderRadius.md,
+        borderRadius: style.borderRadius.lg,
       ),
     ),
     dividerColor: .all(colors.border),
@@ -477,7 +477,7 @@ class FTileGroupStyle extends FLabelStyle with _$FTileGroupStyleFunctions {
           colors: colors,
           typography: typography,
           style: style,
-        ).copyWith(contentDecoration: .delta([.all(const .shapeDelta(shape: RoundedSuperellipseBorder()))])),
+        ).copyWith(contentDecoration: .delta([.all(const .shapeDelta(shape: FG2SquircleBorder()))])),
         variants: {
           [.primary]: const .delta(),
           [.destructive]: .delta(

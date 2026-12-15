@@ -809,6 +809,7 @@ abstract class _FMultiSelectState<S extends FMultiSelect<T>, T> extends State<S>
               child: FPopover(
                 control: .managed(controller: _popoverController),
                 style: style.contentStyle,
+                popoverClipBehavior: .antiAlias,
                 constraints: widget.contentConstraints,
                 popoverAnchor: widget.contentAnchor,
                 childAnchor: widget.fieldAnchor,

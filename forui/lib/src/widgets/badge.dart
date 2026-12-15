@@ -102,11 +102,11 @@ extension type FBadgeStyles(FVariants<FBadgeVariantConstraint, FBadgeVariant, FB
   }) {
     final destructiveTextStyle = typography.body.xs.copyWith(color: colors.destructive, fontWeight: .w500);
     final destructiveDecoration = ShapeDecoration(
-      shape: RoundedSuperellipseBorder(borderRadius: style.borderRadius.pill),
+      shape: FG2PillBorder(borderRadius: style.borderRadius.pill),
       color: colors.destructive.withValues(alpha: colors.brightness == .light ? 0.1 : 0.2),
     );
 
-    final outlineShape = RoundedSuperellipseBorder(
+    final outlineShape = FG2PillBorder(
       side: BorderSide(color: colors.border, width: style.borderWidth),
       borderRadius: style.borderRadius.pill,
     );
@@ -119,7 +119,7 @@ extension type FBadgeStyles(FVariants<FBadgeVariantConstraint, FBadgeVariant, FB
       .from(
         FBadgeStyle(
           decoration: ShapeDecoration(
-            shape: RoundedSuperellipseBorder(borderRadius: style.borderRadius.pill),
+            shape: FG2PillBorder(borderRadius: style.borderRadius.pill),
             color: colors.primary,
           ),
           labelTextStyle: typography.body.xs.copyWith(color: colors.primaryForeground, fontWeight: .w500),

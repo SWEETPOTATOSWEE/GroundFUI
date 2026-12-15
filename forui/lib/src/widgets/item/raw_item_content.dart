@@ -138,7 +138,7 @@ class FRawItemContentStyle with Diagnosticable, _$FRawItemContentStyleFunctions 
            },
          ),
          padding: touch
-             ? const .symmetric(horizontal: 10, vertical: 12.5)
-             : const .symmetric(horizontal: 10, vertical: 6.5),
+             ? const .symmetric(horizontal: 16, vertical: 13)
+             : const .symmetric(horizontal: 16, vertical: 12),
        );
 }

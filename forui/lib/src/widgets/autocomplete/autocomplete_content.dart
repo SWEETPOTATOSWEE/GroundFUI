@@ -167,7 +167,7 @@ class FAutocompleteContentStyle extends FPopoverStyle with Diagnosticable, _$FAu
     required this.progressStyle,
     required this.sectionStyle,
     required super.decoration,
-    this.padding = const .symmetric(vertical: 6),
+    this.padding = const .symmetric(vertical: 5),
     super.barrierFilter,
     super.backgroundFilter,
     super.popoverPadding,
@@ -183,6 +183,6 @@ class FAutocompleteContentStyle extends FPopoverStyle with Diagnosticable, _$FAu
   }) : emptyTextStyle = typography.body.sm,
        progressStyle = .inherit(colors: colors),
        sectionStyle = .inherit(colors: colors, style: style, typography: typography, touch: touch),
-       padding = const .symmetric(vertical: 6),
+       padding = const .symmetric(vertical: 5),
        super.inherit();
 }

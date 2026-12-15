@@ -222,7 +222,7 @@ class _FSidebarItemState extends State<FSidebarItem> with TickerProviderStateMix
         builder: (_, variants, child) => Container(
           padding: _style!.padding,
           decoration: ShapeDecoration(
-            shape: RoundedSuperellipseBorder(borderRadius: _style!.borderRadius),
+            shape: FG2SquircleBorder(borderRadius: _style!.borderRadius),
             color: _style!.backgroundColor.resolve(variants),
           ),
           child: Row(

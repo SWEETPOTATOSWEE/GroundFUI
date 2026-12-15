@@ -249,6 +249,10 @@ final class FThemeData with Diagnosticable, _$FThemeDataFunctions {
   @override
   final FDividerStyles dividerStyles;
 
+  /// The floating bottom navigation bar style.
+  @override
+  final FFloatingBottomNavigationBarStyle floatingBottomNavigationBarStyle;
+
   /// The header styles.
   ///
   /// ## CLI
@@ -301,6 +305,10 @@ final class FThemeData with Diagnosticable, _$FThemeDataFunctions {
   /// ```
   @override
   final FLineCalendarStyle lineCalendarStyle;
+
+  /// The magnetic slider style.
+  @override
+  final FMagneticSliderStyle magneticSliderStyle;
 
   /// The multi-select style.
   ///
@@ -536,6 +544,10 @@ final class FThemeData with Diagnosticable, _$FThemeDataFunctions {
   @override
   final FTextFieldSizeStyles textFieldStyles;
 
+  /// The borderless secondary text field's styles (ideal for search inputs).
+  @override
+  final FTextFieldSizeStyles secondaryTextFieldStyles;
+
   /// The tile's styles.
   ///
   /// ## CLI
@@ -629,11 +641,13 @@ final class FThemeData with Diagnosticable, _$FThemeDataFunctions {
     FDialogRouteStyle? dialogRouteStyle,
     FDialogStyle? dialogStyle,
     FVariants<FDividerAxisVariantConstraint, FDividerAxisVariant, FDividerStyle, FDividerStyleDelta>? dividerStyles,
+    FFloatingBottomNavigationBarStyle? floatingBottomNavigationBarStyle,
     FVariants<FHeaderVariantConstraint, FHeaderVariant, FHeaderStyle, FHeaderStyleDelta>? headerStyles,
     FVariants<FItemVariantConstraint, FItemVariant, FItemStyle, FItemStyleDelta>? itemStyles,
     FItemGroupStyle? itemGroupStyle,
     FLabelStyles? labelStyles,
     FLineCalendarStyle? lineCalendarStyle,
+    FMagneticSliderStyle? magneticSliderStyle,
     FMultiSelectStyle? multiSelectStyle,
     FModalSheetStyle? modalSheetStyle,
     FOtpFieldStyle? otpFieldStyle,
@@ -663,6 +677,8 @@ final class FThemeData with Diagnosticable, _$FThemeDataFunctions {
     FTappableStyle? tappableStyle,
     FVariants<FTextFieldSizeVariantConstraint, FTextFieldSizeVariant, FTextFieldStyle, FTextFieldStyleDelta>?
     textFieldStyles,
+    FVariants<FTextFieldSizeVariantConstraint, FTextFieldSizeVariant, FTextFieldStyle, FTextFieldStyleDelta>?
+    secondaryTextFieldStyles,
     FVariants<FItemVariantConstraint, FItemVariant, FTileStyle, FTileStyleDelta>? tileStyles,
     FTileGroupStyle? tileGroupStyle,
     FTimeFieldStyle? timeFieldStyle,
@@ -733,6 +749,8 @@ final class FThemeData with Diagnosticable, _$FThemeDataFunctions {
       dividerStyles: dividerStyles == null
           ? FDividerStyles.inherit(colors: colors, style: style)
           : FDividerStyles(dividerStyles),
+      floatingBottomNavigationBarStyle:
+          floatingBottomNavigationBarStyle ?? .inherit(colors: colors, typography: typography, style: style),
       headerStyles: headerStyles == null
           ? FHeaderStyles.inherit(colors: colors, typography: typography, style: style, touch: touch)
           : FHeaderStyles(headerStyles),
@@ -744,6 +762,9 @@ final class FThemeData with Diagnosticable, _$FThemeDataFunctions {
           .inherit(colors: colors, typography: typography, style: style, hapticFeedback: hapticFeedback, touch: touch),
       labelStyles: labelStyles ?? .inherit(style: style),
       lineCalendarStyle: lineCalendarStyle ?? .inherit(colors: colors, typography: typography, style: style),
+      magneticSliderStyle:
+          magneticSliderStyle ??
+          .inherit(colors: colors, typography: typography, style: style, hapticFeedback: hapticFeedback),
       multiSelectStyle:
           multiSelectStyle ??
           .inherit(colors: colors, icons: icons, typography: typography, style: style, touch: touch),
@@ -784,6 +805,9 @@ final class FThemeData with Diagnosticable, _$FThemeDataFunctions {
       textFieldStyles: textFieldStyles == null
           ? FTextFieldSizeStyles.inherit(colors: colors, typography: typography, style: style, touch: touch)
           : FTextFieldSizeStyles(textFieldStyles),
+      secondaryTextFieldStyles: secondaryTextFieldStyles == null
+          ? FTextFieldSizeStyles.secondary(colors: colors, typography: typography, style: style, touch: touch)
+          : FTextFieldSizeStyles(secondaryTextFieldStyles),
       tileStyles: tileStyles == null
           ? FTileStyles.inherit(colors: colors, typography: typography, style: style)
           : FTileStyles(tileStyles),
@@ -876,6 +900,7 @@ final class FThemeData with Diagnosticable, _$FThemeDataFunctions {
       (a, b, t) => a!.lerp(b!, t),
       (base, variants) => FDividerStyles(.raw(base, variants)),
     ),
+    floatingBottomNavigationBarStyle: a.floatingBottomNavigationBarStyle.lerp(b.floatingBottomNavigationBarStyle, t),
     headerStyles: FVariants.lerpWhereUsing(
       a.headerStyles,
       b.headerStyles,
@@ -893,6 +918,7 @@ final class FThemeData with Diagnosticable, _$FThemeDataFunctions {
     itemGroupStyle: a.itemGroupStyle.lerp(b.itemGroupStyle, t),
     labelStyles: a.labelStyles.lerp(b.labelStyles, t),
     lineCalendarStyle: a.lineCalendarStyle.lerp(b.lineCalendarStyle, t),
+    magneticSliderStyle: a.magneticSliderStyle.lerp(b.magneticSliderStyle, t),
     multiSelectStyle: a.multiSelectStyle.lerp(b.multiSelectStyle, t),
     modalSheetStyle: a.modalSheetStyle.lerp(b.modalSheetStyle, t),
     otpFieldStyle: a.otpFieldStyle.lerp(b.otpFieldStyle, t),
@@ -929,6 +955,13 @@ final class FThemeData with Diagnosticable, _$FThemeDataFunctions {
     textFieldStyles: FVariants.lerpWhereUsing(
       a.textFieldStyles,
       b.textFieldStyles,
+      t,
+      (a, b, t) => a!.lerp(b!, t),
+      (base, variants) => FTextFieldSizeStyles(.raw(base, variants)),
+    ),
+    secondaryTextFieldStyles: FVariants.lerpWhereUsing(
+      a.secondaryTextFieldStyles,
+      b.secondaryTextFieldStyles,
       t,
       (a, b, t) => a!.lerp(b!, t),
       (base, variants) => FTextFieldSizeStyles(.raw(base, variants)),
@@ -975,11 +1008,13 @@ final class FThemeData with Diagnosticable, _$FThemeDataFunctions {
     required this.dialogRouteStyle,
     required this.dialogStyle,
     required this.dividerStyles,
+    required this.floatingBottomNavigationBarStyle,
     required this.headerStyles,
     required this.itemStyles,
     required this.itemGroupStyle,
     required this.labelStyles,
     required this.lineCalendarStyle,
+    required this.magneticSliderStyle,
     required this.multiSelectStyle,
     required this.modalSheetStyle,
     required this.otpFieldStyle,
@@ -1002,6 +1037,7 @@ final class FThemeData with Diagnosticable, _$FThemeDataFunctions {
     required this.tabsStyle,
     required this.tappableStyle,
     required this.textFieldStyles,
+    required this.secondaryTextFieldStyles,
     required this.tileStyles,
     required this.tileGroupStyle,
     required this.timeFieldStyle,
@@ -1164,30 +1200,30 @@ final class FThemeData with Diagnosticable, _$FThemeDataFunctions {
 
       // Navigation Bar
       navigationBarTheme: NavigationBarThemeData(
-        indicatorShape: RoundedSuperellipseBorder(borderRadius: style.borderRadius.md),
+        indicatorShape: FG2SquircleBorder(borderRadius: style.borderRadius.md),
       ),
 
       // Navigation Drawer
       navigationDrawerTheme: NavigationDrawerThemeData(
-        indicatorShape: RoundedSuperellipseBorder(borderRadius: style.borderRadius.md),
+        indicatorShape: FG2SquircleBorder(borderRadius: style.borderRadius.md),
       ),
 
       // Navigation Rail
       navigationRailTheme: NavigationRailThemeData(
-        indicatorShape: RoundedSuperellipseBorder(borderRadius: style.borderRadius.md),
+        indicatorShape: FG2SquircleBorder(borderRadius: style.borderRadius.md),
       ),
 
       // Card
       cardTheme: CardThemeData(
         elevation: 0,
-        shape: RoundedSuperellipseBorder(
+        shape: FG2SquircleBorder(
           borderRadius: style.borderRadius.md,
           side: BorderSide(color: colors.border, width: style.borderWidth),
         ),
       ),
 
       // Chip
-      chipTheme: ChipThemeData(shape: RoundedSuperellipseBorder(borderRadius: style.borderRadius.md)),
+      chipTheme: ChipThemeData(shape: FG2SquircleBorder(borderRadius: style.borderRadius.md)),
 
       // Input
       inputDecorationTheme: InputDecorationTheme(
@@ -1203,22 +1239,22 @@ final class FThemeData with Diagnosticable, _$FThemeDataFunctions {
 
       // Date Picker
       datePickerTheme: DatePickerThemeData(
-        shape: RoundedSuperellipseBorder(borderRadius: style.borderRadius.md),
-        dayShape: .all(RoundedSuperellipseBorder(borderRadius: style.borderRadius.md)),
-        rangePickerShape: RoundedSuperellipseBorder(borderRadius: style.borderRadius.md),
+        shape: FG2SquircleBorder(borderRadius: style.borderRadius.md),
+        dayShape: .all(FG2SquircleBorder(borderRadius: style.borderRadius.md)),
+        rangePickerShape: FG2SquircleBorder(borderRadius: style.borderRadius.md),
       ),
 
       // Time Picker
       timePickerTheme: TimePickerThemeData(
         hourMinuteTextColor: colors.secondaryForeground,
         hourMinuteColor: colors.secondary,
-        hourMinuteShape: RoundedSuperellipseBorder(borderRadius: style.borderRadius.md),
+        hourMinuteShape: FG2SquircleBorder(borderRadius: style.borderRadius.md),
         dayPeriodTextColor: colors.foreground,
         dayPeriodColor: colors.secondary,
         dayPeriodBorderSide: BorderSide(color: colors.border),
-        dayPeriodShape: RoundedSuperellipseBorder(borderRadius: style.borderRadius.md),
+        dayPeriodShape: FG2SquircleBorder(borderRadius: style.borderRadius.md),
         dialBackgroundColor: colors.secondary,
-        shape: RoundedSuperellipseBorder(borderRadius: style.borderRadius.md),
+        shape: FG2SquircleBorder(borderRadius: style.borderRadius.md),
       ),
 
       // Slider
@@ -1259,7 +1295,7 @@ final class FThemeData with Diagnosticable, _$FThemeDataFunctions {
                 colors.secondaryForeground,
           ),
           padding: .all(buttonStyles.secondary.base.contentStyle.padding),
-          shape: .all(RoundedSuperellipseBorder(borderRadius: style.borderRadius.md)),
+          shape: .all(FG2SquircleBorder(borderRadius: style.borderRadius.md)),
         ),
       ),
 
@@ -1277,7 +1313,7 @@ final class FThemeData with Diagnosticable, _$FThemeDataFunctions {
                 colors.secondaryForeground,
           ),
           padding: .all(buttonStyles.primary.base.contentStyle.padding),
-          shape: .all(RoundedSuperellipseBorder(borderRadius: style.borderRadius.md)),
+          shape: .all(FG2SquircleBorder(borderRadius: style.borderRadius.md)),
         ),
       ),
 
@@ -1315,7 +1351,7 @@ final class FThemeData with Diagnosticable, _$FThemeDataFunctions {
           shape: .resolveWith(
             (states) => switch (buttonStyles.outline.base.decoration.resolve(toVariants(states)).border) {
               final OutlinedBorder border => border,
-              _ => RoundedSuperellipseBorder(borderRadius: style.borderRadius.md),
+              _ => FG2SquircleBorder(borderRadius: style.borderRadius.md),
             },
           ),
         ),
@@ -1337,7 +1373,7 @@ final class FThemeData with Diagnosticable, _$FThemeDataFunctions {
           shape: .resolveWith(
             (states) => switch (buttonStyles.ghost.base.decoration.resolve(toVariants(states)).border) {
               final OutlinedBorder border => border,
-              _ => RoundedSuperellipseBorder(borderRadius: style.borderRadius.md),
+              _ => FG2SquircleBorder(borderRadius: style.borderRadius.md),
             },
           ),
         ),
@@ -1350,7 +1386,7 @@ final class FThemeData with Diagnosticable, _$FThemeDataFunctions {
         disabledElevation: 0,
         shape: switch (buttonStyles.primary.base.decoration.base.border) {
           final OutlinedBorder border => border,
-          _ => RoundedSuperellipseBorder(borderRadius: style.borderRadius.md),
+          _ => FG2SquircleBorder(borderRadius: style.borderRadius.md),
         },
       ),
 
@@ -1367,7 +1403,7 @@ final class FThemeData with Diagnosticable, _$FThemeDataFunctions {
           shape: .resolveWith(
             (states) => switch (buttonStyles.ghost.base.decoration.resolve(toVariants(states)).border) {
               final OutlinedBorder border => border,
-              _ => RoundedSuperellipseBorder(borderRadius: style.borderRadius.md),
+              _ => FG2SquircleBorder(borderRadius: style.borderRadius.md),
             },
           ),
         ),
@@ -1389,23 +1425,23 @@ final class FThemeData with Diagnosticable, _$FThemeDataFunctions {
           shape: .resolveWith(
             (states) => switch (buttonStyles.ghost.base.decoration.resolve(toVariants(states)).border) {
               final OutlinedBorder border => border,
-              _ => RoundedSuperellipseBorder(borderRadius: style.borderRadius.md),
+              _ => FG2SquircleBorder(borderRadius: style.borderRadius.md),
             },
           ),
         ),
       ),
 
       /// Dialog
-      dialogTheme: DialogThemeData(shape: RoundedSuperellipseBorder(borderRadius: style.borderRadius.md)),
+      dialogTheme: DialogThemeData(shape: FG2SquircleBorder(borderRadius: style.borderRadius.md)),
 
       /// Bottom Sheet
-      bottomSheetTheme: BottomSheetThemeData(shape: RoundedSuperellipseBorder(borderRadius: style.borderRadius.md)),
+      bottomSheetTheme: BottomSheetThemeData(shape: FG2SquircleBorder(borderRadius: style.borderRadius.md)),
 
       /// Snack Bar
-      snackBarTheme: SnackBarThemeData(shape: RoundedSuperellipseBorder(borderRadius: style.borderRadius.md)),
+      snackBarTheme: SnackBarThemeData(shape: FG2SquircleBorder(borderRadius: style.borderRadius.md)),
 
       /// List Tile
-      listTileTheme: ListTileThemeData(shape: RoundedSuperellipseBorder(borderRadius: style.borderRadius.md)),
+      listTileTheme: ListTileThemeData(shape: FG2SquircleBorder(borderRadius: style.borderRadius.md)),
 
       /// Divider
       dividerTheme: DividerThemeData(color: dividerStyles.horizontal.color, thickness: dividerStyles.horizontal.width),
@@ -1486,11 +1522,13 @@ final class FThemeData with Diagnosticable, _$FThemeDataFunctions {
     FDialogStyleDelta? dialogStyle,
     FVariantsDelta<FDividerAxisVariantConstraint, FDividerAxisVariant, FDividerStyle, FDividerStyleDelta>?
     dividerStyles,
+    FFloatingBottomNavigationBarStyleDelta? floatingBottomNavigationBarStyle,
     FVariantsDelta<FHeaderVariantConstraint, FHeaderVariant, FHeaderStyle, FHeaderStyleDelta>? headerStyles,
     FVariantsDelta<FItemVariantConstraint, FItemVariant, FItemStyle, FItemStyleDelta>? itemStyles,
     FItemGroupStyleDelta? itemGroupStyle,
     FLabelStylesDelta? labelStyles,
     FLineCalendarStyleDelta? lineCalendarStyle,
+    FMagneticSliderStyleDelta? magneticSliderStyle,
     FMultiSelectStyleDelta? multiSelectStyle,
     FModalSheetStyleDelta? modalSheetStyle,
     FOtpFieldStyleDelta? otpFieldStyle,
@@ -1520,6 +1558,8 @@ final class FThemeData with Diagnosticable, _$FThemeDataFunctions {
     FTappableStyleDelta? tappableStyle,
     FVariantsDelta<FTextFieldSizeVariantConstraint, FTextFieldSizeVariant, FTextFieldStyle, FTextFieldStyleDelta>?
     textFieldStyles,
+    FVariantsDelta<FTextFieldSizeVariantConstraint, FTextFieldSizeVariant, FTextFieldStyle, FTextFieldStyleDelta>?
+    secondaryTextFieldStyles,
     FVariantsDelta<FItemVariantConstraint, FItemVariant, FTileStyle, FTileStyleDelta>? tileStyles,
     FTileGroupStyleDelta? tileGroupStyle,
     FTimeFieldStyleDelta? timeFieldStyle,
@@ -1556,11 +1596,15 @@ final class FThemeData with Diagnosticable, _$FThemeDataFunctions {
     dialogRouteStyle: dialogRouteStyle?.call(this.dialogRouteStyle) ?? this.dialogRouteStyle,
     dialogStyle: dialogStyle?.call(this.dialogStyle) ?? this.dialogStyle,
     dividerStyles: dividerStyles == null ? this.dividerStyles : FDividerStyles(dividerStyles(this.dividerStyles)),
+    floatingBottomNavigationBarStyle:
+        floatingBottomNavigationBarStyle?.call(this.floatingBottomNavigationBarStyle) ??
+        this.floatingBottomNavigationBarStyle,
     headerStyles: headerStyles == null ? this.headerStyles : FHeaderStyles(headerStyles(this.headerStyles)),
     itemStyles: itemStyles == null ? this.itemStyles : FItemStyles(itemStyles(this.itemStyles)),
     itemGroupStyle: itemGroupStyle?.call(this.itemGroupStyle) ?? this.itemGroupStyle,
     labelStyles: labelStyles?.call(this.labelStyles) ?? this.labelStyles,
     lineCalendarStyle: lineCalendarStyle?.call(this.lineCalendarStyle) ?? this.lineCalendarStyle,
+    magneticSliderStyle: magneticSliderStyle?.call(this.magneticSliderStyle) ?? this.magneticSliderStyle,
     multiSelectStyle: multiSelectStyle?.call(this.multiSelectStyle) ?? this.multiSelectStyle,
     modalSheetStyle: modalSheetStyle?.call(this.modalSheetStyle) ?? this.modalSheetStyle,
     otpFieldStyle: otpFieldStyle?.call(this.otpFieldStyle) ?? this.otpFieldStyle,
@@ -1587,6 +1631,9 @@ final class FThemeData with Diagnosticable, _$FThemeDataFunctions {
     textFieldStyles: textFieldStyles == null
         ? this.textFieldStyles
         : FTextFieldSizeStyles(textFieldStyles(this.textFieldStyles)),
+    secondaryTextFieldStyles: secondaryTextFieldStyles == null
+        ? this.secondaryTextFieldStyles
+        : FTextFieldSizeStyles(secondaryTextFieldStyles(this.secondaryTextFieldStyles)),
     tileStyles: tileStyles == null ? this.tileStyles : FTileStyles(tileStyles(this.tileStyles)),
     tileGroupStyle: tileGroupStyle?.call(this.tileGroupStyle) ?? this.tileGroupStyle,
     timeFieldStyle: timeFieldStyle?.call(this.timeFieldStyle) ?? this.timeFieldStyle,

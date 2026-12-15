@@ -130,7 +130,7 @@ class FCardStyle with Diagnosticable, _$FCardStyleFunctions {
     required this.decoration,
     required this.titleTextStyle,
     required this.subtitleTextStyle,
-    this.padding = const .all(16),
+    this.padding = const .symmetric(horizontal: 24, vertical: 20),
   });
 
   /// Creates a [FCardStyle] that inherits its properties.
@@ -141,9 +141,9 @@ class FCardStyle with Diagnosticable, _$FCardStyleFunctions {
     required bool touch,
   }) => FCardStyle(
     decoration: ShapeDecoration(
-      shape: RoundedSuperellipseBorder(
+      shape: FG2SquircleBorder(
         side: BorderSide(color: colors.border, width: style.borderWidth),
-        borderRadius: style.borderRadius.lg,
+        borderRadius: style.borderRadius.xl,
       ),
       color: colors.card,
     ),

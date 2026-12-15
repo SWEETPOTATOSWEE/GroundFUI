@@ -262,20 +262,20 @@ void main() {
 
         expect(typeface.fontFamily, font);
         expect(typeface.fontFamilyFallback, const <String>[]);
-        expect(typeface.xs3, const TextStyle(fontFamily: font, fontSize: 10, height: 1, leadingDistribution: .even));
-        expect(typeface.xs2, const TextStyle(fontFamily: font, fontSize: 12, height: 1, leadingDistribution: .even));
-        expect(typeface.xs, const TextStyle(fontFamily: font, fontSize: 14, height: 1.25, leadingDistribution: .even));
-        expect(typeface.sm, const TextStyle(fontFamily: font, fontSize: 16, height: 1.5, leadingDistribution: .even));
-        expect(typeface.md, const TextStyle(fontFamily: font, fontSize: 18, height: 1.75, leadingDistribution: .even));
-        expect(typeface.lg, const TextStyle(fontFamily: font, fontSize: 20, height: 1.75, leadingDistribution: .even));
-        expect(typeface.xl, const TextStyle(fontFamily: font, fontSize: 22, height: 2, leadingDistribution: .even));
-        expect(typeface.xl2, const TextStyle(fontFamily: font, fontSize: 30, height: 2.25, leadingDistribution: .even));
-        expect(typeface.xl3, const TextStyle(fontFamily: font, fontSize: 36, height: 2.5, leadingDistribution: .even));
-        expect(typeface.xl4, const TextStyle(fontFamily: font, fontSize: 48, height: 1, leadingDistribution: .even));
-        expect(typeface.xl5, const TextStyle(fontFamily: font, fontSize: 60, height: 1, leadingDistribution: .even));
-        expect(typeface.xl6, const TextStyle(fontFamily: font, fontSize: 72, height: 1, leadingDistribution: .even));
-        expect(typeface.xl7, const TextStyle(fontFamily: font, fontSize: 96, height: 1, leadingDistribution: .even));
-        expect(typeface.xl8, const TextStyle(fontFamily: font, fontSize: 108, height: 1, leadingDistribution: .even));
+        expect(typeface.xs3, const TextStyle(fontFamily: font, fontSize: 8, height: 1, leadingDistribution: .even));
+        expect(typeface.xs2, const TextStyle(fontFamily: font, fontSize: 10, height: 1, leadingDistribution: .even));
+        expect(typeface.xs, const TextStyle(fontFamily: font, fontSize: 12, height: 1.25, leadingDistribution: .even));
+        expect(typeface.sm, const TextStyle(fontFamily: font, fontSize: 14, height: 1.5, leadingDistribution: .even));
+        expect(typeface.md, const TextStyle(fontFamily: font, fontSize: 16, height: 1.5, leadingDistribution: .even));
+        expect(typeface.lg, const TextStyle(fontFamily: font, fontSize: 18, height: 1.75, leadingDistribution: .even));
+        expect(typeface.xl, const TextStyle(fontFamily: font, fontSize: 20, height: 1.75, leadingDistribution: .even));
+        expect(typeface.xl2, const TextStyle(fontFamily: font, fontSize: 28, height: 2.25, leadingDistribution: .even));
+        expect(typeface.xl3, const TextStyle(fontFamily: font, fontSize: 34, height: 2.5, leadingDistribution: .even));
+        expect(typeface.xl4, const TextStyle(fontFamily: font, fontSize: 46, height: 1, leadingDistribution: .even));
+        expect(typeface.xl5, const TextStyle(fontFamily: font, fontSize: 58, height: 1, leadingDistribution: .even));
+        expect(typeface.xl6, const TextStyle(fontFamily: font, fontSize: 70, height: 1, leadingDistribution: .even));
+        expect(typeface.xl7, const TextStyle(fontFamily: font, fontSize: 94, height: 1, leadingDistribution: .even));
+        expect(typeface.xl8, const TextStyle(fontFamily: font, fontSize: 106, height: 1, leadingDistribution: .even));
       });
 
       test('fontFamilyFallback threaded into default tokens', () {
@@ -318,59 +318,59 @@ void main() {
         expect(typeface.fontFamily, 'packages/forui/Inter');
         expect(
           typeface.xs3,
-          TextStyle(color: color, fontFamily: font, fontSize: 10, height: 1, leadingDistribution: .even),
+          TextStyle(color: color, fontFamily: font, fontSize: 8, height: 1, leadingDistribution: .even),
         );
         expect(
           typeface.xs2,
-          TextStyle(color: color, fontFamily: font, fontSize: 12, height: 1, leadingDistribution: .even),
+          TextStyle(color: color, fontFamily: font, fontSize: 10, height: 1, leadingDistribution: .even),
         );
         expect(
           typeface.xs,
-          TextStyle(color: color, fontFamily: font, fontSize: 14, height: 1.25, leadingDistribution: .even),
+          TextStyle(color: color, fontFamily: font, fontSize: 12, height: 1.25, leadingDistribution: .even),
         );
         expect(
           typeface.sm,
-          TextStyle(color: color, fontFamily: font, fontSize: 16, height: 1.5, leadingDistribution: .even),
+          TextStyle(color: color, fontFamily: font, fontSize: 14, height: 1.5, leadingDistribution: .even),
         );
         expect(
           typeface.md,
-          TextStyle(color: color, fontFamily: font, fontSize: 18, height: 1.75, leadingDistribution: .even),
+          TextStyle(color: color, fontFamily: font, fontSize: 16, height: 1.5, leadingDistribution: .even),
         );
         expect(
           typeface.lg,
-          TextStyle(color: color, fontFamily: font, fontSize: 20, height: 1.75, leadingDistribution: .even),
+          TextStyle(color: color, fontFamily: font, fontSize: 18, height: 1.75, leadingDistribution: .even),
         );
         expect(
           typeface.xl,
-          TextStyle(color: color, fontFamily: font, fontSize: 22, height: 2, leadingDistribution: .even),
+          TextStyle(color: color, fontFamily: font, fontSize: 20, height: 1.75, leadingDistribution: .even),
         );
         expect(
           typeface.xl2,
-          TextStyle(color: color, fontFamily: font, fontSize: 30, height: 2.25, leadingDistribution: .even),
+          TextStyle(color: color, fontFamily: font, fontSize: 28, height: 2.25, leadingDistribution: .even),
         );
         expect(
           typeface.xl3,
-          TextStyle(color: color, fontFamily: font, fontSize: 36, height: 2.5, leadingDistribution: .even),
+          TextStyle(color: color, fontFamily: font, fontSize: 34, height: 2.5, leadingDistribution: .even),
         );
         expect(
           typeface.xl4,
-          TextStyle(color: color, fontFamily: font, fontSize: 48, height: 1, leadingDistribution: .even),
+          TextStyle(color: color, fontFamily: font, fontSize: 46, height: 1, leadingDistribution: .even),
         );
         expect(
           typeface.xl5,
-          TextStyle(color: color, fontFamily: font, fontSize: 60, height: 1, leadingDistribution: .even),
+          TextStyle(color: color, fontFamily: font, fontSize: 58, height: 1, leadingDistribution: .even),
         );
         expect(
           typeface.xl6,
-          TextStyle(color: color, fontFamily: font, fontSize: 72, height: 1, leadingDistribution: .even),
+          TextStyle(color: color, fontFamily: font, fontSize: 70, height: 1, leadingDistribution: .even),
         );
         expect(
           typeface.xl7,
-          TextStyle(color: color, fontFamily: font, fontSize: 96, height: 1, leadingDistribution: .even),
+          TextStyle(color: color, fontFamily: font, fontSize: 94, height: 1, leadingDistribution: .even),
         );
         expect(
           typeface.xl8,
-          TextStyle(color: color, fontFamily: font, fontSize: 108, height: 1, leadingDistribution: .even),
+          TextStyle(color: color, fontFamily: font, fontSize: 106, height: 1, leadingDistribution: .even),
         );
       });
 
@@ -475,11 +475,11 @@ void main() {
         expect(typeface.fontFamily, 'Roboto');
         expect(
           typeface.xs3,
-          const TextStyle(fontFamily: 'Roboto', fontSize: 10, height: 1, leadingDistribution: .even),
+          const TextStyle(fontFamily: 'Roboto', fontSize: 8, height: 1, leadingDistribution: .even),
         );
         expect(
           typeface.xl8,
-          const TextStyle(fontFamily: 'Roboto', fontSize: 108, height: 1, leadingDistribution: .even),
+          const TextStyle(fontFamily: 'Roboto', fontSize: 106, height: 1, leadingDistribution: .even),
         );
       });
 

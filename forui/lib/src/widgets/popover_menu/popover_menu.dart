@@ -546,9 +546,9 @@ class FPopoverMenuStyle extends FPopoverStyle with _$FPopoverMenuStyleFunctions 
              decoration: .value(
                ShapeDecoration(
                  color: colors.card,
-                 shape: RoundedSuperellipseBorder(
+                 shape: FG2SquircleBorder(
                    side: BorderSide(color: colors.border, width: style.borderWidth),
-                   borderRadius: style.borderRadius.md,
+                   borderRadius: style.borderRadius.xl,
                  ),
                ),
              ),
@@ -556,7 +556,18 @@ class FPopoverMenuStyle extends FPopoverStyle with _$FPopoverMenuStyleFunctions 
                .all(
                  .delta(
                    backgroundColor: FVariants.all(colors.card),
-                   contentDecoration: .delta([.base(.shapeDelta(color: colors.card))]),
+                   contentDecoration: .delta([
+                     .all(
+                       .shapeDelta(
+                         shape: FG2ConcentricBorder(inset: 5, borderRadius: style.borderRadius.xl),
+                       ),
+                     ),
+                     .base(
+                       .shapeDelta(
+                         color: colors.card,
+                       ),
+                     ),
+                   ]),
                  ),
                ),
                .base(
@@ -581,6 +592,17 @@ class FPopoverMenuStyle extends FPopoverStyle with _$FPopoverMenuStyleFunctions 
              ]),
            ),
        tileGroupStyle = .inherit(colors: colors, style: style, typography: typography, hapticFeedback: hapticFeedback)
+           .copyWith(
+             decoration: .value(
+               ShapeDecoration(
+                 color: colors.card,
+                 shape: FG2SquircleBorder(
+                   side: BorderSide(color: colors.border, width: style.borderWidth),
+                   borderRadius: style.borderRadius.xl,
+                 ),
+               ),
+             ),
+           )
            .copyWith(
              tileStyles: .delta([
                .base(

@@ -262,16 +262,21 @@ class SplitHeader extends StatelessWidget {
       padding: style.padding,
       child: Row(
         children: [
-          if (DateFormat.yMMMM(locale).pattern case final pattern?
-              when pattern.indexOf('y') < pattern.indexOf('M')) ...[
-            yearTappable,
-            monthTappable,
-          ] else ...[
-            monthTappable,
-            yearTappable,
-          ],
+          Expanded(
+            child: Row(
+              children: [
+                if (DateFormat.yMMMM(locale).pattern case final pattern?
+                    when pattern.indexOf('y') < pattern.indexOf('M')) ...[
+                  Flexible(child: yearTappable),
+                  Flexible(child: monthTappable),
+                ] else ...[
+                  Flexible(child: monthTappable),
+                  Flexible(child: yearTappable),
+                ],
+              ],
+            ),
+          ),
           if (navigation) ...[
-            const Spacer(),
             FButton.icon(
               style: style.buttonStyle,
               onPress: onPrevious,
@@ -337,7 +342,14 @@ class _Tappable extends StatelessWidget {
         mainAxisSize: .min,
         spacing: 2,
         children: [
-          Text(label, style: style.headerTextStyle.resolve(variants)),
+          Flexible(
+            child: Text(
+              label,
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+              style: style.headerTextStyle.resolve(variants),
+            ),
+          ),
           AnimatedRotation(
             // toggleIcon (chevronRight) mirrors under matchTextDirection, so it points left in RTL; rotating the
             // opposite way still lands it facing down.
@@ -441,7 +453,7 @@ class FCalendarHeaderStyle with Diagnosticable, _$FCalendarHeaderStyleFunctions 
     );
     return FCalendarHeaderStyle(
       headerDecoration: .from(
-        ShapeDecoration(shape: RoundedSuperellipseBorder(borderRadius: style.borderRadius.md)),
+        ShapeDecoration(shape: FG2SquircleBorder(borderRadius: style.borderRadius.md)),
         variants: {
           [.hovered, .pressed]: .shapeDelta(color: colors.secondary),
         },

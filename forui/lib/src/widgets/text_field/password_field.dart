@@ -19,6 +19,7 @@ typedef FPasswordFieldIconBuilder<T> =
 
 @internal
 class PasswordFieldProperties with Diagnosticable {
+  final FTextFieldStyleVariant variant;
   final FTextFieldSizeVariant size;
   final FTextFieldStyleDelta style;
   final FFieldBuilder<FTextFieldStyle> builder;
@@ -143,12 +144,14 @@ class PasswordFieldProperties with Diagnosticable {
     required this.clearable,
     required this.clearIconBuilder,
     required this.obscureTextControl,
+    this.variant = .outline,
   });
 
   @override
   void debugFillProperties(DiagnosticPropertiesBuilder properties) {
     super.debugFillProperties(properties);
     properties
+      ..add(EnumProperty('variant', variant))
       ..add(DiagnosticsProperty('size', size))
       ..add(DiagnosticsProperty('style', style))
       ..add(ObjectFlagProperty.has('builder', builder))
@@ -273,6 +276,7 @@ class _State extends State<PasswordField> {
     valueListenable: _controller,
     builder: (context, obscured, child) => Input(
       controller: widget.controller,
+      variant: widget.properties.variant,
       size: widget.properties.size,
       style: widget.properties.style,
       builder: widget.properties.builder,

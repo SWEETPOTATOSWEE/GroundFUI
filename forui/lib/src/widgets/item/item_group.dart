@@ -556,7 +556,7 @@ class FItemGroupStyle with Diagnosticable, _$FItemGroupStyleFunctions {
     required this.itemStyles,
     required this.slidePressHapticFeedback,
     this.slideableItems = const .all(true),
-    this.spacing = 4,
+    this.spacing = 5,
   });
 
   /// Creates a [FItemGroupStyle] that inherits from the given arguments.
@@ -567,7 +567,7 @@ class FItemGroupStyle with Diagnosticable, _$FItemGroupStyleFunctions {
     required FHapticFeedback hapticFeedback,
     required bool touch,
   }) : this(
-         decoration: ShapeDecoration(shape: RoundedSuperellipseBorder(borderRadius: style.borderRadius.md)),
+         decoration: ShapeDecoration(shape: FG2SquircleBorder(borderRadius: style.borderRadius.lg)),
          dividerColor: .all(colors.border),
          dividerWidth: style.borderWidth,
          slideableItems: const .all(true),

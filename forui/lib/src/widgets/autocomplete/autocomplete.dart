@@ -1478,6 +1478,7 @@ class _State<T> extends State<FAutocomplete<T>> with TickerProviderStateMixin {
           child: FPopover(
             control: .managed(controller: _popoverController),
             style: style.contentStyle,
+            popoverClipBehavior: .antiAlias,
             constraints: widget.contentConstraints,
             popoverAnchor: widget.contentAnchor,
             childAnchor: widget.fieldAnchor,

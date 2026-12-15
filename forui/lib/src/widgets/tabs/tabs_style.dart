@@ -70,9 +70,9 @@ class FTabsStyle with Diagnosticable, _$FTabsStyleFunctions {
   FTabsStyle.inherit({required FColors colors, required FTypography typography, required FStyle style})
     : this(
         decoration: ShapeDecoration(
-          shape: RoundedSuperellipseBorder(
+          shape: FG2PillBorder(
             side: BorderSide(color: colors.muted, width: style.borderWidth),
-            borderRadius: style.borderRadius.md,
+            borderRadius: style.borderRadius.pill,
           ),
           color: colors.muted,
         ),
@@ -83,9 +83,9 @@ class FTabsStyle with Diagnosticable, _$FTabsStyleFunctions {
           },
         ),
         indicatorDecoration: ShapeDecoration(
-          shape: RoundedSuperellipseBorder(borderRadius: style.borderRadius.md),
+          shape: FG2PillBorder(borderRadius: style.borderRadius.pill),
           color: colors.background,
         ),
-        focusedOutlineStyle: style.focusedOutlineStyle,
+        focusedOutlineStyle: style.focusedOutlineStyle.copyWith(borderRadius: style.borderRadius.pill),
       );
 }

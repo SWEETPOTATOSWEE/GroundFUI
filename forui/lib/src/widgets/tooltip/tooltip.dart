@@ -459,7 +459,7 @@ class FTooltipStyle with Diagnosticable, _$FTooltipStyleFunctions {
     Duration longPressExitDuration = const Duration(milliseconds: 1500),
   }) : this(
          decoration: ShapeDecoration(
-           shape: RoundedSuperellipseBorder(
+           shape: FG2SquircleBorder(
              side: BorderSide(color: colors.border, width: style.borderWidth),
              borderRadius: style.borderRadius.md,
            ),

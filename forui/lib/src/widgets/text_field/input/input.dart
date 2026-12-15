@@ -13,6 +13,7 @@ import 'package:forui/src/theme/variant.dart';
 @internal
 class Input extends StatefulWidget {
   final TextEditingController controller;
+  final FTextFieldStyleVariant variant;
   final FTextFieldSizeVariant size;
   final FTextFieldStyleDelta style;
   final FFieldBuilder<FTextFieldStyle> builder;
@@ -99,6 +100,7 @@ class Input extends StatefulWidget {
     required this.clearIconBuilder,
     required this.size,
     required this.style,
+    this.variant = .outline,
     this.label,
     this.hint,
     this.description,
@@ -149,6 +151,7 @@ class Input extends StatefulWidget {
     super.debugFillProperties(properties);
     properties
       ..add(DiagnosticsProperty('controller', controller))
+      ..add(EnumProperty('variant', variant))
       ..add(DiagnosticsProperty('size', size))
       ..add(ObjectFlagProperty.has('style', style))
       ..add(ObjectFlagProperty.has('builder', builder))
@@ -301,7 +304,11 @@ class _InputState extends State<Input> {
 
   @override
   Widget build(BuildContext context) {
-    final style = widget.style(context.theme.textFieldStyles.resolve({widget.size, context.platformVariant}));
+    final styles = switch (widget.variant) {
+      .outline => context.theme.textFieldStyles,
+      .secondary => context.theme.secondaryTextFieldStyles,
+    };
+    final style = widget.style(styles.resolve({widget.size, context.platformVariant}));
     final variants = toTextFieldVariants(context.platformVariant, _statesController.value);
 
     final textfield = TextField(

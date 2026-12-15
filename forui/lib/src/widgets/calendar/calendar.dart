@@ -522,9 +522,9 @@ class FCalendarStyle with Diagnosticable, _$FCalendarStyleFunctions {
       touch: touch,
     ),
     decoration: ShapeDecoration(
-      shape: RoundedSuperellipseBorder(
+      shape: FG2SquircleBorder(
         side: BorderSide(color: colors.border, width: style.borderWidth),
-        borderRadius: style.borderRadius.md,
+        borderRadius: style.borderRadius.xl,
       ),
       color: colors.card,
     ),

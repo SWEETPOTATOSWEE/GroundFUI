@@ -98,9 +98,13 @@ class FScaffold extends StatelessWidget {
     final style = scaffoldStyle(context.theme.scaffoldStyle);
     var child = this.child;
 
-    final Widget footer = this.footer != null
-        ? DecoratedBox(decoration: style.footerDecoration, child: this.footer!)
-        : const SizedBox();
+    final floatingFooter = this.footer is FFloatingBottomNavigationBar;
+    final Widget footer = switch (this.footer) {
+      final FBottomNavigationBar bar => bar,
+      final FFloatingBottomNavigationBar bar => bar,
+      final Widget footer => DecoratedBox(decoration: style.footerDecoration, child: footer),
+      null => const SizedBox(),
+    };
 
     if (childPad) {
       child = Padding(padding: style.childPadding, child: child);
@@ -120,6 +124,7 @@ class FScaffold extends StatelessWidget {
                   color: style.backgroundColor,
                   child: _RenderScaffoldWidget(
                     resizeToAvoidBottomInset: resizeToAvoidBottomInset,
+                    floatingFooter: floatingFooter,
                     children: [
                       Column(
                         children: [
@@ -217,14 +222,23 @@ class FScaffoldStyle with Diagnosticable, _$FScaffoldStyleFunctions {
 
 class _RenderScaffoldWidget extends MultiChildRenderObjectWidget {
   final bool resizeToAvoidBottomInset;
+  final bool floatingFooter;
 
-  const _RenderScaffoldWidget({required this.resizeToAvoidBottomInset, required super.children});
+  const _RenderScaffoldWidget({
+    required this.resizeToAvoidBottomInset,
+    required this.floatingFooter,
+    required super.children,
+  });
 
   @override
   RenderObject createRenderObject(BuildContext context) {
     final viewInsets = MediaQuery.viewInsetsOf(context);
 
-    return _RenderScaffold(resizeToAvoidBottomInset: resizeToAvoidBottomInset, insets: viewInsets);
+    return _RenderScaffold(
+      resizeToAvoidBottomInset: resizeToAvoidBottomInset,
+      floatingFooter: floatingFooter,
+      insets: viewInsets,
+    );
   }
 
   @override
@@ -232,24 +246,32 @@ class _RenderScaffoldWidget extends MultiChildRenderObjectWidget {
     final viewInsets = MediaQuery.viewInsetsOf(context);
     renderObject
       ..insets = viewInsets
-      ..resizeToAvoidBottomInset = resizeToAvoidBottomInset;
+      ..resizeToAvoidBottomInset = resizeToAvoidBottomInset
+      ..floatingFooter = floatingFooter;
   }
 
   @override
   void debugFillProperties(DiagnosticPropertiesBuilder properties) {
     super.debugFillProperties(properties);
-    properties.add(
-      FlagProperty('resizeToAvoidBottomInset', value: resizeToAvoidBottomInset, ifTrue: 'resizeToAvoidBottomInset'),
-    );
+    properties
+      ..add(
+        FlagProperty('resizeToAvoidBottomInset', value: resizeToAvoidBottomInset, ifTrue: 'resizeToAvoidBottomInset'),
+      )
+      ..add(FlagProperty('floatingFooter', value: floatingFooter, ifTrue: 'floatingFooter'));
   }
 }
 
 class _RenderScaffold extends RenderBox
     with ContainerRenderObjectMixin<RenderBox, DefaultData>, RenderBoxContainerDefaultsMixin<RenderBox, DefaultData> {
   bool _resizeToAvoidBottomInset;
+  bool _floatingFooter;
   EdgeInsets _insets;
 
-  _RenderScaffold({required this._resizeToAvoidBottomInset, required this._insets});
+  _RenderScaffold({
+    required this._resizeToAvoidBottomInset,
+    required this._floatingFooter,
+    required this._insets,
+  });
 
   @override
   void setupParentData(covariant RenderObject child) => child.parentData = DefaultData();
@@ -261,13 +283,16 @@ class _RenderScaffold extends RenderBox
 
     final footerConstraints = constraints.loosen();
     final footer = lastChild!..layout(footerConstraints, parentUsesSize: true);
-    final footerHeight = _resizeToAvoidBottomInset ? max(insets.bottom, footer.size.height) : footer.size.height;
+    final reservedBottom = _floatingFooter
+        ? (_resizeToAvoidBottomInset ? insets.bottom : 0.0)
+        : (_resizeToAvoidBottomInset ? max(insets.bottom, footer.size.height) : footer.size.height);
 
-    final othersHeight = constraints.maxHeight - footerHeight;
+    final othersHeight = max(0.0, constraints.maxHeight - reservedBottom);
     others.layout(constraints.copyWith(minHeight: 0, maxHeight: othersHeight));
 
     others.data.offset = .zero;
-    footer.data.offset = Offset(0, size.height - footer.size.height);
+    final footerX = _floatingFooter ? (size.width - footer.size.width) / 2 : 0.0;
+    footer.data.offset = Offset(footerX, size.height - footer.size.height);
   }
 
   @override
@@ -299,6 +324,17 @@ class _RenderScaffold extends RenderBox
     markNeedsLayout();
   }
 
+  bool get floatingFooter => _floatingFooter;
+
+  set floatingFooter(bool value) {
+    if (_floatingFooter == value) {
+      return;
+    }
+
+    _floatingFooter = value;
+    markNeedsLayout();
+  }
+
   @override
   void debugFillProperties(DiagnosticPropertiesBuilder properties) {
     super.debugFillProperties(properties);
@@ -306,6 +342,7 @@ class _RenderScaffold extends RenderBox
       ..add(
         FlagProperty('resizeToAvoidBottomInset', value: resizeToAvoidBottomInset, ifTrue: 'resizeToAvoidBottomInset'),
       )
+      ..add(FlagProperty('floatingFooter', value: floatingFooter, ifTrue: 'floatingFooter'))
       ..add(DiagnosticsProperty('insets', insets));
   }
 }

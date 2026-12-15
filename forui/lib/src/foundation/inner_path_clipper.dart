@@ -2,6 +2,8 @@ import 'package:flutter/rendering.dart';
 
 import 'package:meta/meta.dart';
 
+import 'package:forui/src/theme/g2_border.dart';
+
 /// A [CustomClipper] that clips to the inner path of a [Decoration].
 ///
 /// The inner path is the region inside the decoration's border, following any rounded corners. Useful for clipping
@@ -30,7 +32,7 @@ class InnerPathClipper extends CustomClipper<Path> {
       // Only rectangular BoxDecorations can have non-uniform borders.
       BoxDecoration(:final shape, :final border?, :final borderRadius) => switch (shape) {
         .circle => CircleBorder(side: border.top).getInnerPath(rect, textDirection: direction),
-        .rectangle when borderRadius != null => RoundedRectangleBorder(
+        .rectangle when borderRadius != null => FG2SquircleBorder(
           side: border.top,
           borderRadius: borderRadius,
         ).getInnerPath(rect, textDirection: direction),

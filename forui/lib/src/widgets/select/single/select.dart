@@ -41,7 +41,7 @@ abstract class FSelect<T> extends StatefulWidget with FFormFieldProperties<T> {
   /// The default suffix builder that shows a upward and downward facing chevron icon.
   static Widget defaultIconBuilder(BuildContext context, FTextFieldStyle style, Set<FTextFieldVariant> variants) =>
       Padding(
-        padding: const .directional(end: 8.0),
+        padding: const .directional(end: 14.0),
         child: IconTheme(data: style.iconStyle.resolve(variants), child: context.theme.icons.chevronDown(context)),
       );
 
@@ -853,6 +853,7 @@ abstract class _State<S extends FSelect<T>, T> extends State<S> with TickerProvi
         builder: (context, _, variants, field) => FPopover(
           control: .managed(controller: _popoverController),
           style: style.contentStyle,
+          popoverClipBehavior: .antiAlias,
           constraints: widget.contentConstraints,
           popoverAnchor: widget.contentAnchor,
           childAnchor: widget.fieldAnchor,

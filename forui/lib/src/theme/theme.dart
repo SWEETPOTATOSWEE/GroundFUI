@@ -416,11 +416,14 @@ class FPlatformThemeData {
   final FThemeData Function() _desktop;
   final FThemeData Function() _touch;
 
+  late final FThemeData _cachedDesktop = _desktop();
+  late final FThemeData _cachedTouch = _touch();
+
   /// The desktop theme.
-  late final FThemeData desktop = _desktop();
+  FThemeData get desktop => kDebugMode ? _desktop() : _cachedDesktop;
 
   /// The touch theme.
-  late final FThemeData touch = _touch();
+  FThemeData get touch => kDebugMode ? _touch() : _cachedTouch;
 
   /// Creates a [FPlatformThemeData].
   FPlatformThemeData({required this._desktop, required this._touch});

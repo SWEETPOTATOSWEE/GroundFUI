@@ -1,0 +1,1055 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>G2 Pill Visualizer</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 16px;
+      background: #fff;
+      color: #111;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-size: 13px;
+      line-height: 1.4;
+    }
+    .wrap {
+      display: grid;
+      grid-template-columns: 270px minmax(0, 1fr);
+      gap: 20px;
+      max-width: 1400px;
+      margin: 0 auto;
+    }
+    @media (max-width: 900px) {
+      .wrap { grid-template-columns: 1fr; }
+    }
+    .controls {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      border-right: 1px solid #e5e5e5;
+      padding-right: 16px;
+    }
+    @media (max-width: 900px) {
+      .controls { border-right: none; border-bottom: 1px solid #e5e5e5; padding-right: 0; padding-bottom: 16px; }
+    }
+    .sec {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid #eee;
+    }
+    .sec:last-child { border-bottom: none; padding-bottom: 0; }
+    .sec-title {
+      font-size: 11px;
+      font-weight: 700;
+      color: #666;
+      text-transform: uppercase;
+    }
+    .row {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .row.disabled { opacity: 0.35; pointer-events: none; }
+    .row-top {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+    }
+    .val {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-variant-numeric: tabular-nums;
+    }
+    input[type="range"] { width: 100%; margin: 2px 0; }
+    select, button {
+      font: inherit;
+      font-size: 12px;
+      padding: 4px 8px;
+      border: 1px solid #ccc;
+      background: #fff;
+      color: #111;
+      cursor: pointer;
+    }
+    button:hover { background: #f3f3f3; }
+    button.active { background: #111; color: #fff; border-color: #111; }
+    .btn-row { display: flex; flex-wrap: wrap; gap: 4px; }
+    .checks { display: flex; flex-direction: column; gap: 5px; font-size: 12px; }
+    .checks label { display: flex; align-items: center; gap: 6px; cursor: pointer; }
+    .main {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      min-width: 0;
+    }
+    .metrics {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid #e5e5e5;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 12px;
+    }
+    .metrics span b { font-weight: 700; }
+    .canvas-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+      gap: 14px;
+      align-items: stretch;
+    }
+    .full-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .zoom-col {
+      display: flex;
+      flex-direction: column;
+    }
+    .zoom-col .cv-box {
+      flex: 1;
+      min-height: 280px;
+    }
+    @media (max-width: 820px) {
+      .canvas-grid { grid-template-columns: 1fr; }
+    }
+    .panel-label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 11px;
+      color: #666;
+      margin-bottom: 4px;
+    }
+    .cv-box {
+      width: 100%;
+      border: 1px solid #ddd;
+      background: #fff;
+    }
+    canvas { display: block; width: 100%; height: 100%; }
+    .preview-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+      align-items: center;
+      padding: 10px 0;
+      border-top: 1px solid #eee;
+      border-bottom: 1px solid #eee;
+    }
+    .preview-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .preview-group small { color: #666; font-size: 11px; min-width: 58px; }
+    .code-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 6px;
+    }
+    pre {
+      margin: 0;
+      padding: 10px;
+      border: 1px solid #ddd;
+      background: #fafafa;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 11.5px;
+      line-height: 1.45;
+      overflow-x: auto;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <aside class="controls">
+      <div class="sec">
+        <div class="sec-title">프리셋</div>
+        <div class="btn-row">
+          <button data-preset="current">현재 Forui (-2.4)</button>
+          <button data-preset="legacy">기존 0.08 (1.54)</button>
+          <button data-preset="power4">Power p=4 (1.32)</button>
+          <button data-preset="smooth30">전이 τ=0.30 (1.26)</button>
+          <button data-preset="smooth20">전이 τ=0.20 (1.17)</button>
+          <button data-preset="clothoid15">클로소이드 τ=0.15 (1.12)</button>
+        </div>
+      </div>
+
+      <div class="sec">
+        <div class="sec-title">Pill 곡률 프로파일</div>
+        <select id="sel-profile">
+          <option value="current">현재 2차 전구간 램프</option>
+          <option value="power">고차 램프: 1 - (1-t)^p</option>
+          <option value="transition">전이 구간(τ) + 원호</option>
+        </select>
+
+        <div id="ctrl-slope" class="row">
+          <div class="row-top"><span>endSlope (-20 ~ 2)</span><span class="val" id="val-slope">-2.40</span></div>
+          <input id="in-slope" type="range" min="-20.0" max="2.0" step="0.02" value="-2.4" />
+        </div>
+
+        <div id="ctrl-power" class="row" style="display:none;">
+          <div class="row-top"><span>power p (1 ~ 20)</span><span class="val" id="val-power">4.0</span></div>
+          <input id="in-power" type="range" min="1.0" max="20.0" step="0.1" value="4.0" />
+        </div>
+
+        <div id="ctrl-tau" class="row" style="display:none;">
+          <div class="row-top"><span>rampFraction τ (0.02 ~ 1)</span><span class="val" id="val-tau">0.20</span></div>
+          <input id="in-tau" type="range" min="0.02" max="1.00" step="0.01" value="0.20" />
+        </div>
+
+        <div id="ctrl-tt" class="row" style="display:none;">
+          <div class="row-top"><span>전이 곡선</span></div>
+          <select id="sel-tt">
+            <option value="linear">Linear (Clothoid)</option>
+            <option value="smoothstep" selected>Cubic Smoothstep</option>
+            <option value="smootherstep">Quintic Smootherstep (C²)</option>
+          </select>
+        </div>
+
+        <div class="row">
+          <div class="row-top"><span>segmentsPerCorner</span><span class="val" id="val-segs">6</span></div>
+          <input id="in-segs" type="range" min="4" max="12" step="1" value="6" />
+        </div>
+      </div>
+
+      <div class="sec">
+        <div class="sec-title">박스 &amp; 모핑</div>
+        <select id="sel-mode">
+          <option value="pill">Pill 모드 (pillMix = 1)</option>
+          <option value="unified">Unified (borderRadius 모핑)</option>
+        </select>
+
+        <div class="row">
+          <div class="row-top"><span>width</span><span class="val" id="val-w">160</span></div>
+          <input id="in-w" type="range" min="48" max="360" step="2" value="160" />
+        </div>
+        <div class="row">
+          <div class="row-top"><span>height</span><span class="val" id="val-h">48</span></div>
+          <input id="in-h" type="range" min="24" max="140" step="2" value="48" />
+        </div>
+        <div id="ctrl-r" class="row disabled">
+          <div class="row-top"><span>radius</span><span class="val" id="val-r">100</span></div>
+          <input id="in-r" type="range" min="0" max="100" step="1" value="100" />
+        </div>
+        <div id="ctrl-pmix" class="row disabled">
+          <div class="row-top"><span>pillMix</span><span class="val" id="val-pmix">0.00</span></div>
+          <input id="in-pmix" type="range" min="0" max="1" step="0.02" value="0" />
+        </div>
+        <div id="ctrl-band" class="row disabled">
+          <div class="row-top"><span>saturationBand</span><span class="val" id="val-band">0.40</span></div>
+          <input id="in-band" type="range" min="0.05" max="1.20" step="0.05" value="0.40" />
+        </div>
+        <div id="ctrl-exp" class="row disabled">
+          <div class="row-top"><span>squircle exponent</span><span class="val" id="val-exp">3.0</span></div>
+          <input id="in-exp" type="range" min="2.1" max="5.0" step="0.1" value="3.0" />
+        </div>
+      </div>
+
+      <div class="sec">
+        <div class="sec-title">표시</div>
+        <div class="checks">
+          <label><input type="checkbox" id="chk-semi" checked /> 실제 반원 (점선 녹색)</label>
+          <label><input type="checkbox" id="chk-cur" /> 기존 0.08 / 1.54 (점선 주황)</label>
+          <label><input type="checkbox" id="chk-guides" checked /> 캡 시작선 (a, R)</label>
+          <label><input type="checkbox" id="chk-comb" /> 곡률 빗 (Curvature Comb)</label>
+          <label><input type="checkbox" id="chk-knots" /> Bézier 매듭점</label>
+        </div>
+      </div>
+    </aside>
+
+    <main class="main">
+      <div class="metrics" id="metrics-bar"></div>
+
+      <div class="canvas-grid">
+        <div class="full-stack">
+          <div>
+            <div class="panel-label">
+              <span>전체 형태 — G2 (검정 = G2 · 녹색 점선 = 반원)</span>
+              <span id="lbl-dim">160 × 48</span>
+            </div>
+            <div class="cv-box" style="height: 190px;"><canvas id="cv-full"></canvas></div>
+          </div>
+          <div>
+            <div class="panel-label">
+              <span id="lbl-semi-title">전체 형태 — 일반 반원 (동일 사이즈 · 동일 스케일)</span>
+              <span id="lbl-semi-dim">160 × 48</span>
+            </div>
+            <div class="cv-box" style="height: 190px;"><canvas id="cv-semi"></canvas></div>
+          </div>
+        </div>
+        <div class="zoom-col">
+          <div class="panel-label">
+            <span>우측 상단 1/4 캡 확대</span>
+            <span>R = 1.0 정규화</span>
+          </div>
+          <div class="cv-box"><canvas id="cv-zoom"></canvas></div>
+        </div>
+      </div>
+
+      <div>
+        <div class="panel-label">
+          <span>곡률 프로파일 κ(u)·R (u=0 직선 접합 → u=1 정점, 녹색 = 반원 1.0)</span>
+          <span id="lbl-curv"></span>
+        </div>
+        <div class="cv-box" style="height: 170px;"><canvas id="cv-curv"></canvas></div>
+      </div>
+
+      <div class="preview-strip" id="preview-strip"></div>
+
+      <div>
+        <div class="code-head">
+          <div class="btn-row" id="code-tabs">
+            <button data-tab="ts" class="active">TypeScript</button>
+            <button data-tab="dart">Dart</button>
+            <button data-tab="svg">SVG / CSS</button>
+          </div>
+          <button id="btn-copy">복사</button>
+        </div>
+        <pre id="code-out"></pre>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    const GAUSS_NODES = [
+      -0.9602898564975363, -0.7966664774136267, -0.525532409916329, -0.1834346424956498,
+       0.1834346424956498,  0.525532409916329,   0.7966664774136267,  0.9602898564975363,
+    ];
+    const GAUSS_WEIGHTS = [
+      0.1012285362903763, 0.2223810344533745, 0.3137066458778873, 0.362683783378362,
+      0.362683783378362,  0.3137066458778873, 0.2223810344533745, 0.1012285362903763,
+    ];
+
+    const clamp01 = (n) => (n < 0 ? 0 : n > 1 ? 1 : n);
+    const mix = (a, b, t) => a + (b - a) * t;
+    const smoothstep = (t) => { const u = clamp01(t); return u * u * (3 - 2 * u); };
+    const add = (a, b) => [a[0] + b[0], a[1] + b[1]];
+    const sub = (a, b) => [a[0] - b[0], a[1] - b[1]];
+    const scale = (a, s) => [a[0] * s, a[1] * s];
+    const cross = (a, b) => a[0] * b[1] - a[1] * b[0];
+    const len = (p) => Math.hypot(p[0], p[1]);
+
+    function evalBezier(pts, t) {
+      const wx = pts.map((p) => p[0]);
+      const wy = pts.map((p) => p[1]);
+      for (let k = pts.length - 1; k > 0; k--) {
+        for (let i = 0; i < k; i++) {
+          wx[i] = mix(wx[i], wx[i + 1], t);
+          wy[i] = mix(wy[i], wy[i + 1], t);
+        }
+      }
+      return [wx[0], wy[0]];
+    }
+
+    function derivBezier(pts) {
+      const d = pts.length - 1;
+      const out = [];
+      for (let i = 0; i < d; i++) out.push([(pts[i + 1][0] - pts[i][0]) * d, (pts[i + 1][1] - pts[i][1]) * d]);
+      return out;
+    }
+
+    function sampleBezier(pts, t) {
+      const d1 = derivBezier(pts);
+      const v = evalBezier(d1, t);
+      const sp = len(v);
+      if (sp <= 1e-12) return { point: evalBezier(pts, t), tangent: [1, 0], speed: 0, curvature: 0 };
+      const a = d1.length > 1 ? evalBezier(derivBezier(d1), t) : [0, 0];
+      return { point: evalBezier(pts, t), tangent: [v[0] / sp, v[1] / sp], speed: sp, curvature: cross(v, a) / (sp * sp * sp) };
+    }
+
+    function evalPillProfile(u, cfg) {
+      const t = clamp01(u);
+      if (cfg.profile === 'current') {
+        const s = cfg.endSlope;
+        const mean = 2 / 3 - s / 6;
+        return {
+          h: ((1 - s / 2) * t * t - ((1 - s) / 3) * t * t * t) / mean,
+          k: (1 - (1 - t) * (1 - t) - s * t * (1 - t)) / mean,
+        };
+      }
+      if (cfg.profile === 'power') {
+        const p = cfg.power, s = cfg.endSlope;
+        const mean = p / (p + 1) - s / 6;
+        const omt = 1 - t;
+        return {
+          h: (t + (Math.pow(omt, p + 1) - 1) / (p + 1) - s * (t * t / 2 - t * t * t / 3)) / mean,
+          k: (1 - Math.pow(omt, p) - s * t * omt) / mean,
+        };
+      }
+      const tau = Math.max(0.01, Math.min(1.0, cfg.tau));
+      const mean = 1 - tau / 2;
+      if (t >= tau) return { h: (t - tau / 2) / mean, k: 1 / mean };
+      const q = t / tau;
+      if (cfg.transType === 'linear') return { h: (tau * 0.5 * q * q) / mean, k: q / mean };
+      if (cfg.transType === 'smootherstep') {
+        const q2 = q * q, q3 = q2 * q, q4 = q3 * q, q5 = q4 * q, q6 = q5 * q;
+        return { h: (tau * (q6 - 3 * q5 + 2.5 * q4)) / mean, k: (6 * q5 - 15 * q4 + 10 * q3) / mean };
+      }
+      const q2 = q * q, q3 = q2 * q, q4 = q3 * q;
+      return { h: (tau * (q3 - 0.5 * q4)) / mean, k: (3 * q2 - 2 * q3) / mean };
+    }
+
+    function intrinsicEval(u, wSq, wPill, wCirc, cfg) {
+      const t = clamp01(u);
+      const p = evalPillProfile(t, cfg);
+      return {
+        theta: (Math.PI / 2) * (wSq * (3 * t * t - 2 * t * t * t) + wPill * p.h + wCirc * t),
+        kappa: (Math.PI / 2) * (wSq * (6 * t * (1 - t)) + wPill * p.k + wCirc),
+      };
+    }
+
+    function integrateSpan(u0, u1, wSq, wPill, wCirc, cfg) {
+      const mid = 0.5 * (u0 + u1), half = 0.5 * (u1 - u0);
+      let dx = 0, dy = 0;
+      for (let i = 0; i < GAUSS_NODES.length; i++) {
+        const { theta } = intrinsicEval(mid + half * GAUSS_NODES[i], wSq, wPill, wCirc, cfg);
+        dx += GAUSS_WEIGHTS[i] * Math.cos(theta);
+        dy += GAUSS_WEIGHTS[i] * Math.sin(theta);
+      }
+      return [dx * half, dy * half];
+    }
+
+    function integrateArc(u0, u1, wSq, wPill, wCirc, cfg) {
+      if (cfg.profile === 'transition' && wPill > 0 && u0 < cfg.tau && cfg.tau < u1) {
+        const a = integrateSpan(u0, cfg.tau, wSq, wPill, wCirc, cfg);
+        const b = integrateSpan(cfg.tau, u1, wSq, wPill, wCirc, cfg);
+        return [a[0] + b[0], a[1] + b[1]];
+      }
+      return integrateSpan(u0, u1, wSq, wPill, wCirc, cfg);
+    }
+
+    function fitCubic(s0, s1, du) {
+      const chord = sub(s1.point, s0.point);
+      const size = len(chord);
+      if (size <= 1e-12 || !Number.isFinite(size)) return null;
+      const s = cross(s0.tangent, s1.tangent);
+      const A = cross(s0.tangent, chord) / size;
+      const B = cross(chord, s1.tangent) / size;
+      const k0 = Math.max(0, s0.curvature) * size;
+      const k1 = Math.max(0, s1.curvature) * size;
+      const aInit = (s0.speed * du) / (3 * size), bInit = (s1.speed * du) / (3 * size);
+      let a = aInit, b = bInit;
+
+      if (k0 <= 1e-14 && k1 <= 1e-14) { a = 1 / 3; b = 1 / 3; }
+      else if (k0 <= 1e-14 && s > 1e-12) { b = A / s; a = (B - 1.5 * k1 * b * b) / s; }
+      else if (k1 <= 1e-14 && s > 1e-12) { a = B / s; b = (A - 1.5 * k0 * a * a) / s; }
+      else {
+        let converged = false;
+        for (let i = 0; i < 30; i++) {
+          const f = k0 * a * a - (2 / 3) * (A - b * s);
+          const g = k1 * b * b - (2 / 3) * (B - a * s);
+          if (Math.max(Math.abs(f), Math.abs(g)) < 1e-13) { converged = true; break; }
+          const j00 = 2 * k0 * a, j11 = 2 * k1 * b, j01 = (2 / 3) * s;
+          const det = j00 * j11 - j01 * j01;
+          if (Math.abs(det) < 1e-24) break;
+          const da = (f * j11 - g * j01) / det, db = (g * j00 - f * j01) / det;
+          let step = 1;
+          while ((a - step * da <= 0 || b - step * db <= 0) && step > 1e-6) step /= 2;
+          a -= step * da; b -= step * db;
+          if (!Number.isFinite(a + b) || a > 3 || b > 3) break;
+        }
+        if (!converged && s > 1e-12 && A > 0) {
+          const aMax = Math.min(3, Math.sqrt((2 * A) / (3 * k0)));
+          const evalG = (av) => { const bv = (A - 1.5 * k0 * av * av) / s; return k1 * bv * bv - (2 / 3) * (B - av * s); };
+          let prevA = aMax * 1e-9, prevG = evalG(prevA), bestDist = Infinity, found = false;
+          for (let i = 1; i <= 64; i++) {
+            const currA = aMax * (i / 65), currG = evalG(currA);
+            if (prevG * currG <= 0) {
+              let lo = prevA, hi = currA, gLo = prevG;
+              for (let it = 0; it < 60; it++) {
+                const mid = 0.5 * (lo + hi), gMid = evalG(mid);
+                if (gLo * gMid <= 0) hi = mid; else { lo = mid; gLo = gMid; }
+              }
+              const rA = 0.5 * (lo + hi), rB = (A - 1.5 * k0 * rA * rA) / s;
+              if (rA > 0 && rB > 0 && rA <= 3 && rB <= 3) {
+                const d = (rA - aInit) ** 2 + (rB - bInit) ** 2;
+                if (d < bestDist) { bestDist = d; a = rA; b = rB; found = true; }
+              }
+            }
+            prevA = currA; prevG = currG;
+          }
+          if (!found) return null;
+        } else if (!converged) return null;
+      }
+      if (a <= 0 || b <= 0 || !Number.isFinite(a + b)) return null;
+      const res = [s0.point, add(s0.point, scale(s0.tangent, a * size)), sub(s1.point, scale(s1.tangent, b * size)), s1.point];
+      if (Math.abs(sampleBezier(res, 0).curvature - s0.curvature) * size > 1e-5 ||
+          Math.abs(sampleBezier(res, 1).curvature - s1.curvature) * size > 1e-5) return null;
+      return res;
+    }
+
+    function superellipseKinematics(t, exp) {
+      const u = clamp01(t);
+      if (u === 0) return { point: [0, 0], first: [1, 0], second: [2, 0] };
+      if (u === 1) return { point: [1, 1], first: [0, 1], second: [0, 0] };
+      const omu = 1 - u, q = u / omu, qp = 1 / (omu * omu), qpp = 2 / (omu * omu * omu);
+      const qN = Math.pow(q, exp), sum = 1 + qN;
+      const root = Math.pow(sum, -1 / exp), df = Math.pow(sum, -1 - 1 / exp);
+      const dx = qp * df, qm1 = Math.pow(q, exp - 1);
+      const dx2 = qpp * df - (exp + 1) * qm1 * qp * qp * Math.pow(sum, -2 - 1 / exp);
+      return { point: [q * root, 1 - root], first: [dx, qm1 * dx], second: [dx2, (exp - 1) * Math.pow(q, exp - 2) * qp * dx + qm1 * dx2] };
+    }
+
+    function buildSuperellipseQuarter(exp, n) {
+      const base = (t) => {
+        const k = superellipseKinematics(t, exp);
+        const sp = len(k.first);
+        return { point: k.point, tangent: [k.first[0] / sp, k.first[1] / sp], speed: sp, curvature: cross(k.first, k.second) / (sp * sp * sp) };
+      };
+      const cubics = [];
+      for (let i = 0; i < n; i++) {
+        const s0 = base(i / n), s1 = base((i + 1) / n);
+        cubics.push(fitCubic(s0, s1, 1 / n) || [s0.point, add(s0.point, scale(s0.tangent, (s0.speed / n) / 3)), sub(s1.point, scale(s1.tangent, (s1.speed / n) / 3)), s1.point]);
+      }
+      return cubics;
+    }
+
+    function buildKnots(n, wPill, cfg) {
+      if (cfg.profile === 'transition' && wPill > 0 && cfg.tau < 0.96 && cfg.tau > 0.02) {
+        const kRamp = Math.max(2, Math.min(n - 1, Math.round(n * Math.min(0.6, Math.max(0.35, cfg.tau)))));
+        const kArc = n - kRamp;
+        const ks = [];
+        for (let i = 0; i <= kRamp; i++) ks.push((cfg.tau * i) / kRamp);
+        for (let i = 1; i <= kArc; i++) ks.push(cfg.tau + ((1 - cfg.tau) * i) / kArc);
+        return ks;
+      }
+      return Array.from({ length: n + 1 }, (_, i) => i / n);
+    }
+
+    function buildIntrinsicQuarter(wSq, wPill, wCirc, cfg) {
+      const n = cfg.segmentsPerCorner;
+      const ks = buildKnots(n, wPill, cfg);
+      const pts = [[0, 0]];
+      for (let i = 0; i < n; i++) {
+        const d = integrateArc(ks[i], ks[i + 1], wSq, wPill, wCirc, cfg);
+        pts.push([pts[i][0] + d[0], pts[i][1] + d[1]]);
+      }
+      const invX = 1 / pts[n][0], invY = 1 / pts[n][1];
+      const sampleAt = (idx) => {
+        const { theta, kappa } = intrinsicEval(ks[idx], wSq, wPill, wCirc, cfg);
+        const tangent = idx === 0 ? [1, 0] : idx === n ? [0, 1] : [Math.cos(theta), Math.sin(theta)];
+        return { point: pts[idx], tangent, speed: 1, curvature: kappa };
+      };
+      const out = [];
+      for (let i = 0; i < n; i++) {
+        const s0 = sampleAt(i), s1 = sampleAt(i + 1), du = ks[i + 1] - ks[i];
+        const raw = fitCubic(s0, s1, du) || [s0.point, add(s0.point, scale(s0.tangent, du / 3)), sub(s1.point, scale(s1.tangent, du / 3)), s1.point];
+        out.push(raw.map((p) => [p[0] * invX, p[1] * invY]));
+      }
+      return out;
+    }
+
+    function buildShape(width, height, cfg) {
+      const vertical = height > width;
+      const w = vertical ? height : width, h = vertical ? width : height;
+      const halfW = w / 2, halfH = h / 2;
+      const end = integrateArc(0, 1, 0, 1, 0, cfg);
+      const capAspect = end[0] / end[1];
+      const pillCapWidth = halfH * capAspect;
+      const pMix = cfg.mode === 'pill' ? 1 : clamp01(cfg.pillMix);
+      const rawR = Math.max(0, cfg.radius);
+      const sigmaShort0 = rawR <= halfH || halfH <= 0 ? 0 : smoothstep((rawR - halfH) / (halfH * Math.max(0.01, cfg.satBand)));
+      const sigmaShort = mix(sigmaShort0, 1, pMix);
+      const baseExtent = mix(Math.min(rawR, halfH), halfH, pMix);
+      const desiredLong = mix(baseExtent, pillCapWidth, sigmaShort);
+      const rawSigmaLong = pillCapWidth > halfH ? ((desiredLong - halfW) / (pillCapWidth - halfH)) * sigmaShort : sigmaShort;
+      const sigmaLong = smoothstep(rawSigmaLong);
+      const a = Math.min(halfW, desiredLong), b = baseExtent;
+
+      const unitQ = (a > 0 && b > 0)
+        ? (sigmaShort === 0 && Math.abs(cfg.exponent - 3) > 1e-6
+            ? buildSuperellipseQuarter(cfg.exponent, cfg.segmentsPerCorner)
+            : buildIntrinsicQuarter(1 - sigmaShort, sigmaShort * (1 - sigmaLong), sigmaShort * sigmaLong, cfg))
+        : [];
+      const quarter = unitQ.map((c) => c.map((p) => [p[0] * a, p[1] * b]));
+
+      const rotate = (p) => (vertical ? [h - p[1], p[0]] : p);
+      const rev = (c) => [c[3], c[2], c[1], c[0]];
+      const mapCorner = (i, p) => i === 0 ? [w - a + p[0], p[1]] : i === 1 ? [w - a + p[0], h - p[1]] : i === 2 ? [a - p[0], h - p[1]] : [a - p[0], p[1]];
+      const verts = [[w, 0], [w, h], [0, h], [0, 0]];
+      const segments = [];
+      let first = null, last = null;
+      for (let i = 0; i < 4; i++) {
+        const parts = quarter.length ? (i % 2 === 1 ? [...quarter].reverse().map(rev) : quarter).map((c) => c.map((p) => rotate(mapCorner(i, p)))) : [];
+        const start = parts.length ? parts[0][0] : rotate(verts[i]);
+        if (!first) first = start;
+        if (last && len(sub(start, last)) > 1e-7) segments.push({ type: 'line', pts: [last, start] });
+        for (const c of parts) segments.push({ type: 'cubic', pts: c });
+        last = parts.length ? parts[parts.length - 1][3] : start;
+      }
+      if (first && last && len(sub(first, last)) > 1e-7) segments.push({ type: 'line', pts: [last, first] });
+
+      const regime = sigmaShort >= 0.98 && sigmaLong >= 0.98 ? 'G2 Circle' : sigmaShort >= 0.98 ? 'G2 Pill' : sigmaShort <= 0.02 ? 'G2 Squircle' : 'G2 Morphing';
+      return { width, height, w, h, halfW, halfH, vertical, a, b, capAspect, sigmaShort, sigmaLong, regime, quarter, segments };
+    }
+
+    function toSvgPath(segments) {
+      if (!segments.length) return '';
+      const f = (n) => Number(n.toFixed(3));
+      let d = `M ${f(segments[0].pts[0][0])} ${f(segments[0].pts[0][1])}`;
+      for (const s of segments) {
+        if (s.type === 'line') d += ` L ${f(s.pts[1][0])} ${f(s.pts[1][1])}`;
+        else d += ` C ${f(s.pts[1][0])} ${f(s.pts[1][1])} ${f(s.pts[2][0])} ${f(s.pts[2][1])} ${f(s.pts[3][0])} ${f(s.pts[3][1])}`;
+      }
+      return d + ' Z';
+    }
+
+    function semiSvgPath(w, h) {
+      const r = Math.min(w, h) / 2, f = (n) => Number(n.toFixed(3));
+      return `M ${f(r)} 0 L ${f(w - r)} 0 A ${f(r)} ${f(r)} 0 0 1 ${f(w - r)} ${f(h)} L ${f(r)} ${f(h)} A ${f(r)} ${f(r)} 0 0 1 ${f(r)} 0 Z`;
+    }
+
+    function analyzeMetrics(cfg) {
+      const N = 240, pts = [];
+      let cx = 0, cy = 0, mono = true, prevK = -1e9, k0 = 0;
+      for (let i = 0; i <= N; i++) {
+        const u = i / N;
+        if (i > 0) { const d = integrateArc((i - 1) / N, u, 0, 1, 0, cfg); cx += d[0]; cy += d[1]; }
+        const { kappa } = intrinsicEval(u, 0, 1, 0, cfg);
+        if (i === 0) k0 = kappa;
+        if (i > 0 && kappa + 1e-6 < prevK) mono = false;
+        prevK = kappa;
+        pts.push({ u, x: cx, y: cy, kappa });
+      }
+      const endX = pts[N].x, endY = pts[N].y, aspect = endX / endY;
+      let maxInset = 0, maxPt = { X: -0.5, Y: 0.15 }, area = 0;
+      const samples = [];
+      for (let i = 0; i <= N; i++) {
+        const X = (pts[i].x - endX) / endY, Y = pts[i].y / endY;
+        samples.push({ u: pts[i].u, kR: pts[i].kappa * endY, X, Y });
+        const dist = X >= -1 ? 1 - Math.hypot(X + 1, Y - 1) : Y;
+        if (Math.abs(dist) > Math.abs(maxInset)) { maxInset = dist; maxPt = { X, Y }; }
+        if (i > 0) area += 0.5 * (samples[i - 1].Y + Y) * (X - samples[i - 1].X);
+      }
+      const apexKR = pts[N].kappa * endY;
+      const peakKR = samples.reduce((mx, s) => Math.max(mx, s.kR), 0);
+      return { aspect, apexKR, peakKR, apexR: apexKR > 1e-6 ? 1 / apexKR : Infinity, maxInset, maxPt, areaDiffPct: (area / (1 - Math.PI / 4) - 1) * 100, isG2: Math.abs(k0) < 1e-6, mono, samples };
+    }
+
+    const LEGACY_CFG = { profile: 'current', endSlope: 0.08, power: 2.0, tau: 0.20, transType: 'smoothstep', segmentsPerCorner: 6, mode: 'pill', width: 160, height: 48, radius: 100, pillMix: 0, satBand: 0.40, exponent: 3.0 };
+    const CURRENT_CFG = { ...LEGACY_CFG, endSlope: -2.4 };
+    const state = { ...CURRENT_CFG, showSemi: true, showCur: false, showGuides: true, showComb: false, showKnots: false, codeTab: 'ts' };
+    const PRESETS = {
+      current: { profile: 'current', endSlope: -2.4 },
+      legacy: { profile: 'current', endSlope: 0.08 },
+      power4: { profile: 'power', power: 4.0, endSlope: 0.0 },
+      smooth30: { profile: 'transition', tau: 0.30, transType: 'smoothstep' },
+      smooth20: { profile: 'transition', tau: 0.20, transType: 'smoothstep' },
+      clothoid15: { profile: 'transition', tau: 0.15, transType: 'linear' },
+    };
+    const curRef = analyzeMetrics(LEGACY_CFG);
+
+    function setupCanvas(id) {
+      const c = document.getElementById(id);
+      const r = c.getBoundingClientRect(), dpr = window.devicePixelRatio || 1;
+      const w = Math.max(1, Math.round(r.width * dpr)), h = Math.max(1, Math.round(r.height * dpr));
+      if (c.width !== w || c.height !== h) { c.width = w; c.height = h; }
+      const ctx = c.getContext('2d');
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ctx.clearRect(0, 0, r.width, r.height);
+      return { ctx, W: r.width, H: r.height };
+    }
+
+    function traceSegs(ctx, segs, toX, toY) {
+      if (!segs.length) return;
+      ctx.beginPath();
+      ctx.moveTo(toX(segs[0].pts[0][0]), toY(segs[0].pts[0][1]));
+      for (const s of segs) {
+        if (s.type === 'line') ctx.lineTo(toX(s.pts[1][0]), toY(s.pts[1][1]));
+        else ctx.bezierCurveTo(toX(s.pts[1][0]), toY(s.pts[1][1]), toX(s.pts[2][0]), toY(s.pts[2][1]), toX(s.pts[3][0]), toY(s.pts[3][1]));
+      }
+      ctx.closePath();
+    }
+
+    function traceSemi(ctx, w, h, toX, toY) {
+      const r = Math.min(w, h) / 2, sx = toX(1) - toX(0);
+      ctx.beginPath();
+      if (w >= h) {
+        ctx.moveTo(toX(r), toY(0)); ctx.lineTo(toX(w - r), toY(0));
+        ctx.arc(toX(w - r), toY(r), r * sx, -Math.PI / 2, Math.PI / 2);
+        ctx.lineTo(toX(r), toY(h));
+        ctx.arc(toX(r), toY(r), r * sx, Math.PI / 2, (3 * Math.PI) / 2);
+      } else {
+        ctx.moveTo(toX(w), toY(r)); ctx.lineTo(toX(w), toY(h - r));
+        ctx.arc(toX(r), toY(h - r), r * sx, 0, Math.PI);
+        ctx.lineTo(toX(0), toY(r));
+        ctx.arc(toX(r), toY(r), r * sx, Math.PI, Math.PI * 2);
+      }
+      ctx.closePath();
+    }
+
+    function traceRoundedRect(ctx, w, h, radius, toX, toY) {
+      const r = Math.max(0, Math.min(radius, Math.min(w, h) / 2));
+      const sx = toX(1) - toX(0);
+      if (r <= 1e-6) {
+        ctx.beginPath();
+        ctx.rect(toX(0), toY(0), w * sx, h * sx);
+        return;
+      }
+      ctx.beginPath();
+      ctx.moveTo(toX(r), toY(0));
+      ctx.lineTo(toX(w - r), toY(0));
+      ctx.arc(toX(w - r), toY(r), r * sx, -Math.PI / 2, 0);
+      ctx.lineTo(toX(w), toY(h - r));
+      ctx.arc(toX(w - r), toY(h - r), r * sx, 0, Math.PI / 2);
+      ctx.lineTo(toX(r), toY(h));
+      ctx.arc(toX(r), toY(h - r), r * sx, Math.PI / 2, Math.PI);
+      ctx.lineTo(toX(0), toY(r));
+      ctx.arc(toX(r), toY(r), r * sx, Math.PI, (3 * Math.PI) / 2);
+      ctx.closePath();
+    }
+
+    function drawPlainSemi(shape) {
+      const { ctx, W, H } = setupCanvas('cv-semi');
+      const pad = 34;
+      const sc = Math.min((W - pad * 2) / shape.width, (H - pad * 2) / shape.height);
+      const ox = (W - shape.width * sc) / 2, oy = (H - shape.height * sc) / 2;
+      const toX = (x) => ox + x * sc, toY = (y) => oy + y * sc;
+
+      const maxR = Math.min(shape.width, shape.height) / 2;
+      const r = state.mode === 'pill' ? maxR : Math.min(Math.max(0, state.radius), maxR);
+      const isFullSemi = Math.abs(r - maxR) < 1e-6;
+
+      // Bounding box
+      ctx.strokeStyle = '#e5e5e5';
+      ctx.lineWidth = 1;
+      ctx.strokeRect(ox, oy, shape.width * sc, shape.height * sc);
+
+      // Cap start guide lines (same style as top)
+      if (state.showGuides && !shape.vertical && r > 0) {
+        ctx.strokeStyle = '#111'; ctx.globalAlpha = 0.25; ctx.setLineDash([2, 3]);
+        ctx.beginPath();
+        ctx.moveTo(toX(r), oy - 12); ctx.lineTo(toX(r), oy + shape.height * sc + 12);
+        ctx.moveTo(toX(shape.width - r), oy - 12); ctx.lineTo(toX(shape.width - r), oy + shape.height * sc + 12);
+        ctx.stroke();
+        ctx.setLineDash([]); ctx.globalAlpha = 1;
+        ctx.font = '11px ui-monospace, monospace'; ctx.textAlign = 'center'; ctx.fillStyle = '#666';
+        ctx.fillText(`R=${r.toFixed(0)}`, toX(shape.width - r), oy - 16);
+      }
+
+      traceRoundedRect(ctx, shape.width, shape.height, r, toX, toY);
+      ctx.strokeStyle = '#111';
+      ctx.lineWidth = 2;
+      ctx.stroke();
+
+      document.getElementById('lbl-semi-title').textContent = isFullSemi
+        ? '전체 형태 — 일반 반원 (동일 사이즈 · 동일 스케일)'
+        : `전체 형태 — 일반 원호 r=${r.toFixed(0)} (동일 사이즈 · 동일 스케일)`;
+      document.getElementById('lbl-semi-dim').textContent = `${shape.width} × ${shape.height} (R=${r.toFixed(0)})`;
+    }
+
+    function drawFull(shape, refShape) {
+      const { ctx, W, H } = setupCanvas('cv-full');
+      const pad = 34;
+      const sc = Math.min((W - pad * 2) / shape.width, (H - pad * 2) / shape.height);
+      const ox = (W - shape.width * sc) / 2, oy = (H - shape.height * sc) / 2;
+      const toX = (x) => ox + x * sc, toY = (y) => oy + y * sc;
+
+      // Bounding box
+      ctx.strokeStyle = '#e5e5e5';
+      ctx.lineWidth = 1;
+      ctx.strokeRect(ox, oy, shape.width * sc, shape.height * sc);
+
+      if (state.showGuides && !shape.vertical) {
+        ctx.font = '11px ui-monospace, monospace';
+        ctx.textAlign = 'center';
+        if (state.showSemi) {
+          ctx.strokeStyle = '#16a34a'; ctx.globalAlpha = 0.4; ctx.setLineDash([3, 3]);
+          ctx.beginPath();
+          ctx.moveTo(toX(shape.halfH), oy - 12); ctx.lineTo(toX(shape.halfH), oy + shape.height * sc + 12);
+          ctx.moveTo(toX(shape.width - shape.halfH), oy - 12); ctx.lineTo(toX(shape.width - shape.halfH), oy + shape.height * sc + 12);
+          ctx.stroke();
+          ctx.globalAlpha = 1; ctx.fillStyle = '#16a34a';
+          ctx.fillText(`R=${shape.halfH.toFixed(0)}`, toX(shape.width - shape.halfH), oy + shape.height * sc + 24);
+        }
+        ctx.strokeStyle = '#111'; ctx.globalAlpha = 0.35; ctx.setLineDash([2, 3]);
+        ctx.beginPath();
+        ctx.moveTo(toX(shape.a), oy - 16); ctx.lineTo(toX(shape.a), oy + shape.height * sc + 16);
+        ctx.moveTo(toX(shape.width - shape.a), oy - 16); ctx.lineTo(toX(shape.width - shape.a), oy + shape.height * sc + 16);
+        ctx.stroke();
+        ctx.setLineDash([]); ctx.globalAlpha = 1; ctx.fillStyle = '#111';
+        ctx.fillText(`a=${shape.a.toFixed(1)}`, toX(shape.width - shape.a), oy - 20);
+      }
+
+      if (state.showComb) {
+        const R = Math.min(shape.width, shape.height) / 2, combPx = 22;
+        const tips = [];
+        ctx.strokeStyle = '#7c3aed'; ctx.lineWidth = 1;
+        for (const seg of shape.segments) {
+          const steps = seg.type === 'cubic' ? 12 : 2;
+          for (let i = 0; i <= steps; i++) {
+            const s = sampleBezier(seg.pts, i / steps);
+            const kN = Math.abs(s.curvature) * R;
+            const px = toX(s.point[0]), py = toY(s.point[1]);
+            const tx = px + s.tangent[1] * kN * combPx, ty = py - s.tangent[0] * kN * combPx;
+            tips.push([tx, ty]);
+            if (kN > 1e-4) { ctx.globalAlpha = 0.25; ctx.beginPath(); ctx.moveTo(px, py); ctx.lineTo(tx, ty); ctx.stroke(); }
+          }
+        }
+        ctx.globalAlpha = 0.8; ctx.beginPath();
+        tips.forEach((p, i) => i ? ctx.lineTo(p[0], p[1]) : ctx.moveTo(p[0], p[1]));
+        ctx.closePath(); ctx.stroke(); ctx.globalAlpha = 1;
+      }
+
+      if (state.showCur) {
+        traceSegs(ctx, refShape.segments, toX, toY);
+        ctx.strokeStyle = '#ea580c'; ctx.lineWidth = 1.5; ctx.setLineDash([5, 4]); ctx.stroke(); ctx.setLineDash([]);
+      }
+      if (state.showSemi) {
+        traceSemi(ctx, shape.width, shape.height, toX, toY);
+        ctx.strokeStyle = '#16a34a'; ctx.lineWidth = 1.5; ctx.setLineDash([4, 3]); ctx.stroke(); ctx.setLineDash([]);
+      }
+
+      traceSegs(ctx, shape.segments, toX, toY);
+      ctx.strokeStyle = '#111'; ctx.lineWidth = 2; ctx.stroke();
+
+      if (state.showKnots) {
+        ctx.fillStyle = '#dc2626';
+        for (const seg of shape.segments) {
+          ctx.beginPath(); ctx.arc(toX(seg.pts[0][0]), toY(seg.pts[0][1]), 2.5, 0, Math.PI * 2); ctx.fill();
+        }
+      }
+    }
+
+    function drawZoom(shape, metrics) {
+      const { ctx, W, H } = setupCanvas('cv-zoom');
+      const xMin = -Math.max(1.65, metrics.aspect + 0.12), xMax = 0.18, yMin = -0.18, yMax = 1.12;
+      const pad = 22;
+      const sc = Math.min((W - pad * 2) / (xMax - xMin), (H - pad * 2) / (yMax - yMin));
+      const ox = pad + (-xMin) * sc + ((W - pad * 2) - (xMax - xMin) * sc) / 2;
+      const oy = pad + (-yMin) * sc + ((H - pad * 2) - (yMax - yMin) * sc) / 2;
+      const toX = (X) => ox + X * sc, toY = (Y) => oy + Y * sc;
+
+      // Axes
+      ctx.strokeStyle = '#e5e5e5'; ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.moveTo(toX(xMin), toY(0)); ctx.lineTo(toX(0), toY(0)); ctx.lineTo(toX(0), toY(1.05));
+      ctx.moveTo(toX(xMin), toY(1)); ctx.lineTo(toX(0.08), toY(1));
+      ctx.stroke();
+
+      if (state.showGuides) {
+        ctx.font = '11px ui-monospace, monospace'; ctx.textAlign = 'center';
+        if (state.showSemi) {
+          ctx.strokeStyle = '#16a34a'; ctx.globalAlpha = 0.4; ctx.setLineDash([3, 3]);
+          ctx.beginPath(); ctx.moveTo(toX(-1), toY(-0.1)); ctx.lineTo(toX(-1), toY(1.04)); ctx.stroke();
+          ctx.globalAlpha = 1; ctx.fillStyle = '#16a34a'; ctx.fillText('-1.00R', toX(-1), toY(-0.12));
+        }
+        const span = shape.b > 0 ? shape.a / shape.b : metrics.aspect;
+        ctx.strokeStyle = '#111'; ctx.globalAlpha = 0.35; ctx.setLineDash([2, 3]);
+        ctx.beginPath(); ctx.moveTo(toX(-span), toY(-0.1)); ctx.lineTo(toX(-span), toY(1.04)); ctx.stroke();
+        ctx.setLineDash([]); ctx.globalAlpha = 1; ctx.fillStyle = '#111';
+        ctx.fillText(`-${span.toFixed(2)}R`, toX(-span), toY(1.1));
+      }
+
+      if (state.showSemi) {
+        ctx.strokeStyle = '#16a34a'; ctx.lineWidth = 1.6; ctx.setLineDash([4, 3]);
+        ctx.beginPath();
+        ctx.moveTo(toX(xMin), toY(0)); ctx.lineTo(toX(-1), toY(0));
+        ctx.arc(toX(-1), toY(1), sc, -Math.PI / 2, 0);
+        ctx.stroke(); ctx.setLineDash([]);
+      }
+
+      if (state.showCur) {
+        ctx.strokeStyle = '#ea580c'; ctx.lineWidth = 1.5; ctx.setLineDash([5, 4]);
+        ctx.beginPath();
+        ctx.moveTo(toX(xMin), toY(0));
+        curRef.samples.forEach((p) => ctx.lineTo(toX(p.X), toY(p.Y)));
+        ctx.stroke(); ctx.setLineDash([]);
+      }
+
+      const invR = 1 / shape.halfH, activeA = shape.a * invR;
+      ctx.strokeStyle = '#111'; ctx.lineWidth = 2.2;
+      ctx.beginPath();
+      ctx.moveTo(toX(xMin), toY(0)); ctx.lineTo(toX(-activeA), toY(0));
+      for (const c of shape.quarter) {
+        ctx.bezierCurveTo(toX(c[1][0] * invR - activeA), toY(c[1][1] * invR), toX(c[2][0] * invR - activeA), toY(c[2][1] * invR), toX(c[3][0] * invR - activeA), toY(c[3][1] * invR));
+      }
+      ctx.stroke();
+
+      if (state.showSemi && shape.sigmaShort >= 0.98 && shape.sigmaLong <= 0.02) {
+        const pt = metrics.maxPt;
+        let cx = pt.X, cy = 0;
+        if (pt.X >= -1) { const ang = Math.atan2(pt.Y - 1, pt.X + 1); cx = -1 + Math.cos(ang); cy = 1 + Math.sin(ang); }
+        ctx.strokeStyle = '#dc2626'; ctx.lineWidth = 1.5;
+        ctx.beginPath(); ctx.moveTo(toX(pt.X), toY(pt.Y)); ctx.lineTo(toX(cx), toY(cy)); ctx.stroke();
+        ctx.fillStyle = '#dc2626'; ctx.beginPath(); ctx.arc(toX(pt.X), toY(pt.Y), 3, 0, Math.PI * 2); ctx.fill();
+      }
+
+      if (state.showKnots) {
+        ctx.fillStyle = '#dc2626';
+        for (const c of shape.quarter) {
+          ctx.beginPath(); ctx.arc(toX(c[0][0] * invR - activeA), toY(c[0][1] * invR), 2.5, 0, Math.PI * 2); ctx.fill();
+        }
+      }
+    }
+
+    function drawCurv(metrics) {
+      const { ctx, W, H } = setupCanvas('cv-curv');
+      const ml = 38, mr = 14, mt = 14, mb = 24;
+      const pw = W - ml - mr, ph = H - mt - mb;
+      const yMax = Math.max(1.3, metrics.peakKR + 0.12);
+      const toX = (u) => ml + u * pw, toY = (k) => mt + ph * (1 - k / yMax);
+
+      ctx.font = '11px ui-monospace, monospace'; ctx.textAlign = 'right';
+      for (const yv of [0, 0.5, 1.0]) {
+        const py = toY(yv);
+        ctx.strokeStyle = yv === 1 ? '#16a34a' : '#eee';
+        ctx.setLineDash(yv === 1 ? [4, 3] : []);
+        ctx.beginPath(); ctx.moveTo(ml, py); ctx.lineTo(ml + pw, py); ctx.stroke();
+        ctx.setLineDash([]);
+        ctx.fillStyle = yv === 1 ? '#16a34a' : '#666';
+        ctx.fillText(yv.toFixed(1), ml - 6, py + 4);
+      }
+      ctx.textAlign = 'center'; ctx.fillStyle = '#666';
+      for (const u of [0, 0.25, 0.5, 0.75, 1]) ctx.fillText(u.toFixed(2), toX(u), H - 7);
+
+      if (state.profile === 'transition') {
+        ctx.strokeStyle = '#999'; ctx.setLineDash([2, 3]);
+        ctx.beginPath(); ctx.moveTo(toX(state.tau), mt); ctx.lineTo(toX(state.tau), mt + ph); ctx.stroke();
+        ctx.setLineDash([]);
+      }
+
+      if (state.showCur) {
+        ctx.strokeStyle = '#ea580c'; ctx.lineWidth = 1.4; ctx.setLineDash([5, 4]);
+        ctx.beginPath();
+        curRef.samples.forEach((s, i) => i ? ctx.lineTo(toX(s.u), toY(s.kR)) : ctx.moveTo(toX(s.u), toY(s.kR)));
+        ctx.stroke(); ctx.setLineDash([]);
+      }
+
+      ctx.strokeStyle = '#111'; ctx.lineWidth = 2;
+      ctx.beginPath();
+      metrics.samples.forEach((s, i) => i ? ctx.lineTo(toX(s.u), toY(s.kR)) : ctx.moveTo(toX(s.u), toY(s.kR)));
+      ctx.stroke();
+    }
+
+    function render1xPreview() {
+      const strip = document.getElementById('preview-strip');
+      const sizes = [[110, 44], [76, 44], [64, 24]];
+      const item = (w, h, d, stroke) =>
+        `<svg width="${w}" height="${h}" viewBox="0 0 ${w} ${h}"><path d="${d}" fill="none" stroke="${stroke}" stroke-width="1.5"/></svg>`;
+      strip.innerHTML = [
+        { label: 'G2 (현재)', stroke: '#111', fn: (w, h) => toSvgPath(buildShape(w, h, { ...state, mode: 'pill' }).segments) },
+        { label: '반원 1:1', stroke: '#16a34a', fn: (w, h) => semiSvgPath(w, h) },
+        { label: '기존 1.54', stroke: '#ea580c', fn: (w, h) => toSvgPath(buildShape(w, h, LEGACY_CFG).segments) },
+      ].map((g) => `<div class="preview-group"><small>${g.label}</small>${sizes.map(([w, h]) => item(w, h, g.fn(w, h), g.stroke)).join('')}</div>`).join('');
+    }
+
+    function buildCode(shape, m) {
+      if (state.codeTab === 'svg') {
+        const d = toSvgPath(shape.segments);
+        return `/* ${state.width}x${state.height} · a/b=${m.aspect.toFixed(4)} */\nclip-path: path("${d}");\n\n<path d="${d}" />`;
+      }
+      const isTs = state.codeTab === 'ts';
+      if (state.profile === 'current') {
+        return isTs
+          ? `const PILL_END_SLOPE = ${state.endSlope.toFixed(2)};\nconst PILL_CURVATURE_MEAN = 2 / 3 - PILL_END_SLOPE / 6;\n// a/b = ${m.aspect.toFixed(4)}`
+          : `const double _pillEndSlope = ${state.endSlope.toFixed(2)};\nconst double _pillCurvatureMean = 2.0 / 3.0 - _pillEndSlope / 6.0;\n// a/b = ${m.aspect.toFixed(4)}`;
+      }
+      if (state.profile === 'power') {
+        const p = state.power.toFixed(2), s = state.endSlope.toFixed(2);
+        return isTs
+          ? `const PILL_POWER = ${p};\nconst PILL_END_SLOPE = ${s};\nconst PILL_MEAN = PILL_POWER / (PILL_POWER + 1) - PILL_END_SLOPE / 6;\nconst hPill = (t: number) => (t + (Math.pow(1 - t, PILL_POWER + 1) - 1) / (PILL_POWER + 1) - PILL_END_SLOPE * (0.5 * t * t - (t * t * t) / 3)) / PILL_MEAN;\nconst kPill = (t: number) => (1 - Math.pow(1 - t, PILL_POWER) - PILL_END_SLOPE * t * (1 - t)) / PILL_MEAN;`
+          : `const double _pillPower = ${p};\nconst double _pillEndSlope = ${s};\nconst double _pillMean = _pillPower / (_pillPower + 1.0) - _pillEndSlope / 6.0;\ndouble _hPill(double t) => (t + (math.pow(1.0 - t, _pillPower + 1.0) - 1.0) / (_pillPower + 1.0) - _pillEndSlope * (0.5 * t * t - (t * t * t) / 3.0)) / _pillMean;\ndouble _kPill(double t) => (1.0 - math.pow(1.0 - t, _pillPower) - _pillEndSlope * t * (1.0 - t)) / _pillMean;`;
+      }
+      const tau = state.tau.toFixed(2);
+      const expr = {
+        linear: { h: 'tau * 0.5 * q * q', k: 'q' },
+        smoothstep: { h: 'tau * (q*q*q - 0.5*q*q*q*q)', k: '3*q*q - 2*q*q*q' },
+        smootherstep: { h: 'tau * (q**6 - 3*q**5 + 2.5*q**4)', k: '6*q**5 - 15*q**4 + 10*q**3' },
+      }[state.transType];
+      return isTs
+        ? `const tau = ${tau}, mean = 1 - tau / 2; // ${state.transType}, a/b = ${m.aspect.toFixed(4)}\nconst hPill = (t: number) => t >= tau ? (t - tau / 2) / mean : ((q => ${expr.h})(t / tau)) / mean;\nconst kPill = (t: number) => t >= tau ? 1 / mean : ((q => ${expr.k})(t / tau)) / mean;`
+        : `const double _pillRamp = ${tau};\nconst double _pillMean = 1.0 - _pillRamp / 2.0; // ${state.transType}, a/b = ${m.aspect.toFixed(4)}\ndouble _hPill(double t) { if (t >= _pillRamp) return (t - _pillRamp / 2.0) / _pillMean; final q = t / _pillRamp; return (${expr.h.replace(/tau/g, '_pillRamp').replace(/q\*\*(\d)/g, 'math.pow(q, $1)')}) / _pillMean; }\ndouble _kPill(double t) { if (t >= _pillRamp) return 1.0 / _pillMean; final q = t / _pillRamp; return (${expr.k.replace(/q\*\*(\d)/g, 'math.pow(q, $1)')}) / _pillMean; }`;
+    }
+
+    function update() {
+      document.getElementById('sel-profile').value = state.profile;
+      document.getElementById('sel-tt').value = state.transType;
+      document.getElementById('sel-mode').value = state.mode;
+      document.getElementById('ctrl-slope').style.display = state.profile === 'transition' ? 'none' : '';
+      document.getElementById('ctrl-power').style.display = state.profile === 'power' ? '' : 'none';
+      document.getElementById('ctrl-tau').style.display = state.profile === 'transition' ? '' : 'none';
+      document.getElementById('ctrl-tt').style.display = state.profile === 'transition' ? '' : 'none';
+
+      const uni = state.mode === 'unified';
+      ['ctrl-r', 'ctrl-pmix', 'ctrl-band', 'ctrl-exp'].forEach((id) => document.getElementById(id).classList.toggle('disabled', !uni));
+
+      document.getElementById('in-slope').value = state.endSlope; document.getElementById('val-slope').textContent = state.endSlope.toFixed(2);
+      document.getElementById('in-power').value = state.power; document.getElementById('val-power').textContent = state.power.toFixed(1);
+      document.getElementById('in-tau').value = state.tau; document.getElementById('val-tau').textContent = state.tau.toFixed(2);
+      document.getElementById('in-segs').value = state.segmentsPerCorner; document.getElementById('val-segs').textContent = state.segmentsPerCorner;
+      document.getElementById('in-w').value = state.width; document.getElementById('val-w').textContent = state.width;
+      document.getElementById('in-h').value = state.height; document.getElementById('val-h').textContent = state.height;
+      document.getElementById('in-r').value = state.radius; document.getElementById('val-r').textContent = state.radius;
+      document.getElementById('in-pmix').value = state.pillMix; document.getElementById('val-pmix').textContent = state.pillMix.toFixed(2);
+      document.getElementById('in-band').value = state.satBand; document.getElementById('val-band').textContent = state.satBand.toFixed(2);
+      document.getElementById('in-exp').value = state.exponent; document.getElementById('val-exp').textContent = state.exponent.toFixed(1);
+      document.querySelectorAll('#code-tabs button').forEach((b) => b.classList.toggle('active', b.dataset.tab === state.codeTab));
+
+      const shape = buildShape(state.width, state.height, state);
+      const refShape = buildShape(state.width, state.height, { ...LEGACY_CFG, mode: state.mode, radius: state.radius, pillMix: state.pillMix, satBand: state.satBand, exponent: state.exponent });
+      const m = analyzeMetrics(state);
+
+      const straightG2 = Math.max(0, shape.w - 2 * shape.a);
+      const straightSemi = Math.max(0, shape.w - shape.h);
+      const errSign = m.maxInset >= 0 ? '안쪽' : '바깥';
+      document.getElementById('metrics-bar').innerHTML = [
+        `a/b <b>${m.aspect.toFixed(3)}</b> (+${((m.aspect - 1) * 100).toFixed(1)}%)`,
+        `캡폭 a <b>${shape.a.toFixed(1)}px</b>`,
+        `직선 <b>${straightG2.toFixed(1)}px</b> (반원 ${straightSemi.toFixed(0)}px)`,
+        `정점 r <b>${Number.isFinite(m.apexR) ? m.apexR.toFixed(3) + 'R' : '∞'}</b>`,
+        `최대오차 <b>${Math.abs(m.maxInset).toFixed(4)}R</b> (${(Math.abs(m.maxInset) * shape.halfH).toFixed(2)}px ${errSign})`,
+        `면적 <b>${m.areaDiffPct >= 0 ? '+' : ''}${m.areaDiffPct.toFixed(1)}%</b>`,
+        `<b>${shape.regime}</b>`,
+        `G2:<b>${m.isG2 ? 'OK' : 'NO'}</b>`,
+        `단조:<b>${m.mono ? 'OK' : 'NO'}</b>`,
+      ].map((s) => `<span>${s}</span>`).join('');
+
+      document.getElementById('lbl-dim').textContent = `${state.width} × ${state.height} (R=${(Math.min(state.width, state.height) / 2).toFixed(0)})`;
+      document.getElementById('lbl-curv').textContent = `apex κ·R = ${m.apexKR.toFixed(3)} / peak = ${m.peakKR.toFixed(3)}`;
+
+      drawFull(shape, refShape);
+      drawPlainSemi(shape);
+      drawZoom(shape, m);
+      drawCurv(m);
+      render1xPreview();
+      document.getElementById('code-out').textContent = buildCode(shape, m);
+    }
+
+    document.querySelectorAll('[data-preset]').forEach((b) => b.addEventListener('click', () => {
+      Object.assign(state, PRESETS[b.dataset.preset]); state.mode = 'pill'; update();
+    }));
+    document.getElementById('sel-profile').addEventListener('change', (e) => {
+      state.profile = e.target.value;
+      if (state.profile === 'power') { if (state.power === 2) state.power = 4; state.endSlope = 0; }
+      if (state.profile === 'current') state.endSlope = -2.4;
+      update();
+    });
+    document.getElementById('sel-tt').addEventListener('change', (e) => { state.transType = e.target.value; update(); });
+    document.getElementById('sel-mode').addEventListener('change', (e) => { state.mode = e.target.value; update(); });
+    document.querySelectorAll('#code-tabs button').forEach((b) => b.addEventListener('click', () => { state.codeTab = b.dataset.tab; update(); }));
+
+    const bind = (id, key, parse = parseFloat) => document.getElementById(id).addEventListener('input', (e) => { state[key] = parse(e.target.value); update(); });
+    bind('in-slope', 'endSlope'); bind('in-power', 'power'); bind('in-tau', 'tau');
+    bind('in-segs', 'segmentsPerCorner', (v) => parseInt(v, 10));
+    bind('in-w', 'width', (v) => parseInt(v, 10)); bind('in-h', 'height', (v) => parseInt(v, 10));
+    bind('in-r', 'radius', (v) => parseInt(v, 10)); bind('in-pmix', 'pillMix');
+    bind('in-band', 'satBand'); bind('in-exp', 'exponent');
+
+    const bindChk = (id, key) => document.getElementById(id).addEventListener('change', (e) => { state[key] = e.target.checked; update(); });
+    bindChk('chk-semi', 'showSemi'); bindChk('chk-cur', 'showCur'); bindChk('chk-guides', 'showGuides');
+    bindChk('chk-comb', 'showComb'); bindChk('chk-knots', 'showKnots');
+
+    document.getElementById('btn-copy').addEventListener('click', async () => {
+      try { await navigator.clipboard.writeText(document.getElementById('code-out').textContent); } catch (_) {}
+    });
+
+    window.addEventListener('resize', update);
+    update();
+  </script>
+</body>
+</html>

@@ -489,7 +489,7 @@ extension type FResizableStyles(
           focusedOutlineStyle: style.focusedOutlineStyle,
           thumbStyle: FResizableDividerThumbStyle(
             decoration: ShapeDecoration(
-              shape: RoundedSuperellipseBorder(borderRadius: style.borderRadius.md),
+              shape: FG2SquircleBorder(borderRadius: style.borderRadius.md),
               color: colors.border,
             ),
             foregroundColor: colors.foreground,

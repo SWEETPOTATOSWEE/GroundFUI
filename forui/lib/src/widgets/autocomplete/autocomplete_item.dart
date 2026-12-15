@@ -241,7 +241,7 @@ class FAutocompleteSectionStyle with Diagnosticable, _$FAutocompleteSectionStyle
     required this.dividerColor,
     required this.dividerWidth,
     required this.itemStyle,
-    this.labelPadding = const .directional(start: 14, top: 6, bottom: 6, end: 10),
+    this.labelPadding = const .directional(start: 22, top: 6, bottom: 6, end: 18),
     this.spacing = 4,
   }) : assert(0 <= spacing, 'spacing ($spacing) must be >= 0');
 
@@ -263,10 +263,10 @@ class FAutocompleteSectionStyle with Diagnosticable, _$FAutocompleteSectionStyle
     itemStyle: FItemStyle(
       backgroundColor: const .all(null),
       contentDecoration: .from(
-        const ShapeDecoration(shape: RoundedSuperellipseBorder()),
+        ShapeDecoration(shape: FG2ConcentricBorder(inset: 5, borderRadius: style.borderRadius.xl)),
         variants: {
           [.focused, .hovered, .pressed]: .shapeDelta(
-            shape: RoundedSuperellipseBorder(borderRadius: style.borderRadius.md),
+            shape: FG2ConcentricBorder(inset: 5, borderRadius: style.borderRadius.xl),
             color: colors.secondary,
           ),
           //

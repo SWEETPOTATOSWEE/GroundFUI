@@ -257,7 +257,7 @@ class FCheckboxStyle with Diagnosticable, _$FCheckboxStyleFunctions {
       icon: icons.check,
       decoration: FVariants.from(
         ShapeDecoration(
-          shape: RoundedSuperellipseBorder(
+          shape: FG2SquircleBorder(
             side: BorderSide(color: colors.mutedForeground, width: 0.6),
             borderRadius: style.borderRadius.xs2,
           ),
@@ -265,7 +265,7 @@ class FCheckboxStyle with Diagnosticable, _$FCheckboxStyleFunctions {
         ),
         variants: {
           [.disabled]: .shapeDelta(
-            shape: RoundedSuperellipseBorder(
+            shape: FG2SquircleBorder(
               side: BorderSide(color: colors.disable(colors.mutedForeground), width: 0.6),
               borderRadius: style.borderRadius.xs2,
             ),
@@ -273,33 +273,33 @@ class FCheckboxStyle with Diagnosticable, _$FCheckboxStyleFunctions {
           ),
           //
           [.selected]: .shapeDelta(
-            shape: RoundedSuperellipseBorder(borderRadius: style.borderRadius.xs2),
+            shape: FG2SquircleBorder(borderRadius: style.borderRadius.xs2),
             color: colors.primary,
           ),
           [.selected.and(.disabled)]: .shapeDelta(
-            shape: RoundedSuperellipseBorder(borderRadius: style.borderRadius.xs2),
+            shape: FG2SquircleBorder(borderRadius: style.borderRadius.xs2),
             color: colors.disable(colors.primary),
           ),
           //
           [.error]: .shapeDelta(
-            shape: RoundedSuperellipseBorder(
+            shape: FG2SquircleBorder(
               side: BorderSide(color: colors.error, width: 0.6),
               borderRadius: style.borderRadius.xs2,
             ),
           ),
           [.error.and(.disabled)]: .shapeDelta(
-            shape: RoundedSuperellipseBorder(
+            shape: FG2SquircleBorder(
               side: BorderSide(color: colors.disable(colors.error), width: 0.6),
               borderRadius: style.borderRadius.xs2,
             ),
             color: colors.disable(colors.card),
           ),
           [.error.and(.selected)]: .shapeDelta(
-            shape: RoundedSuperellipseBorder(borderRadius: style.borderRadius.xs2),
+            shape: FG2SquircleBorder(borderRadius: style.borderRadius.xs2),
             color: colors.error,
           ),
           [.error.and(.disabled).and(.selected)]: .shapeDelta(
-            shape: RoundedSuperellipseBorder(borderRadius: style.borderRadius.xs2),
+            shape: FG2SquircleBorder(borderRadius: style.borderRadius.xs2),
             color: colors.disable(colors.error),
           ),
         },

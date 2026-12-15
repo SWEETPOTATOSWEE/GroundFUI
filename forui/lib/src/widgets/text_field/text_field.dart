@@ -111,7 +111,7 @@ class FTextField extends StatelessWidget {
     Set<FTextFieldVariant> variants,
     Widget icon,
   ) => Padding(
-    padding: const .directional(start: 12.0, end: 4.0),
+    padding: const .directional(start: 16.0, end: 6.0),
     child: IconTheme(data: style.iconStyle.resolve(variants), child: icon),
   );
 
@@ -126,6 +126,7 @@ class FTextField extends StatelessWidget {
   static Widget password({
     FTextFieldControl control = const .managed(),
     FObscureTextControl obscureTextControl = const .managed(),
+    FTextFieldStyleVariant variant = .outline,
     FTextFieldSizeVariant size = .md,
     FTextFieldStyleDelta style = const .context(),
     FFieldBuilder<FTextFieldStyle> builder = defaultBuilder,
@@ -193,6 +194,7 @@ class FTextField extends StatelessWidget {
     builder: (context, controller, _) => PasswordField(
       controller: controller,
       properties: PasswordFieldProperties(
+        variant: variant,
         size: size,
         style: style,
         builder: builder,
@@ -257,6 +259,13 @@ class FTextField extends StatelessWidget {
       ),
     ),
   );
+
+  /// {@template forui.text_field.variant}
+  /// The text field's visual style variant. Defaults to [FTextFieldStyleVariant.outline].
+  ///
+  /// Use [FTextFieldStyleVariant.secondary] for a borderless filled secondary style (e.g. search bars).
+  /// {@endtemplate}
+  final FTextFieldStyleVariant variant;
 
   /// {@template forui.text_field.size}
   /// The text field's size variant. Defaults to [FTextFieldSizeVariant.md].
@@ -896,6 +905,7 @@ class FTextField extends StatelessWidget {
   /// Creates a [FTextField].
   const FTextField({
     this.control = const .managed(),
+    this.variant = .outline,
     this.size = .md,
     this.style = const .context(),
     this.builder = defaultBuilder,
@@ -963,6 +973,7 @@ class FTextField extends StatelessWidget {
   /// Creates a [FTextField] configured for emails.
   const FTextField.email({
     this.control = const .managed(),
+    this.variant = .outline,
     this.size = .md,
     this.style = const .context(),
     this.builder = defaultBuilder,
@@ -1034,6 +1045,7 @@ class FTextField extends StatelessWidget {
   /// [maxLines].
   const FTextField.multiline({
     this.control = const .managed(),
+    this.variant = .outline,
     this.size = .md,
     this.style = const .context(),
     this.builder = defaultBuilder,
@@ -1103,6 +1115,7 @@ class FTextField extends StatelessWidget {
     control: control,
     builder: (context, controller, _) => Input(
       controller: controller,
+      variant: variant,
       size: size,
       style: style,
       builder: builder,
@@ -1172,6 +1185,7 @@ class FTextField extends StatelessWidget {
     super.debugFillProperties(properties);
     properties
       ..add(DiagnosticsProperty('control', control))
+      ..add(EnumProperty('variant', variant))
       ..add(DiagnosticsProperty('size', size))
       ..add(DiagnosticsProperty('style', style))
       ..add(ObjectFlagProperty.has('builder', builder))

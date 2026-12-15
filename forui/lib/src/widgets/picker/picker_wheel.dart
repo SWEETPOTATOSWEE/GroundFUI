@@ -214,7 +214,7 @@ abstract class _State<T extends FPickerWheel> extends State<T> {
             Container(
               height: extent,
               decoration: ShapeDecoration(
-                shape: RoundedSuperellipseBorder(
+                shape: FG2SquircleBorder(
                   side: BorderSide(color: style.focusedOutlineStyle.color, width: style.focusedOutlineStyle.width),
                   borderRadius: style.focusedOutlineStyle.borderRadius,
                 ),

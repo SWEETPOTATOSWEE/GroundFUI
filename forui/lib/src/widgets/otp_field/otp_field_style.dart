@@ -174,7 +174,7 @@ extension type FOtpFieldItemStyles(
         [.focused]: FOtpFieldItemStyle(
           decoration: ShapeDecoration(
             color: colors.card,
-            shape: RoundedSuperellipseBorder(
+            shape: FG2SquircleBorder(
               side: BorderSide(color: colors.foreground, width: style.borderWidth),
             ),
           ),
@@ -183,7 +183,7 @@ extension type FOtpFieldItemStyles(
         [.focused.and(.start)]: FOtpFieldItemStyle(
           decoration: ShapeDecoration(
             color: colors.card,
-            shape: RoundedSuperellipseBorder(
+            shape: FG2SquircleBorder(
               borderRadius: BorderRadiusDirectional.only(
                 topStart: style.borderRadius.sm.topLeft,
                 bottomStart: style.borderRadius.sm.bottomLeft,
@@ -196,7 +196,7 @@ extension type FOtpFieldItemStyles(
         [.focused.and(.end)]: FOtpFieldItemStyle(
           decoration: ShapeDecoration(
             color: colors.card,
-            shape: RoundedSuperellipseBorder(
+            shape: FG2SquircleBorder(
               borderRadius: BorderRadiusDirectional.only(
                 topEnd: style.borderRadius.sm.topRight,
                 bottomEnd: style.borderRadius.sm.bottomRight,
@@ -209,7 +209,7 @@ extension type FOtpFieldItemStyles(
         [.focused.and(.start).and(.end)]: FOtpFieldItemStyle(
           decoration: ShapeDecoration(
             color: colors.card,
-            shape: RoundedSuperellipseBorder(
+            shape: FG2SquircleBorder(
               borderRadius: style.borderRadius.sm,
               side: BorderSide(color: colors.foreground, width: style.borderWidth),
             ),

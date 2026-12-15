@@ -540,7 +540,7 @@ class FItemStyle with Diagnosticable, _$FItemStyleFunctions {
     required this.rawContentStyle,
     required this.tappableStyle,
     required this.focusedOutlineStyle,
-    this.padding = const .symmetric(horizontal: 4),
+    this.padding = const .symmetric(horizontal: 5),
     this.shape,
   });
 
@@ -559,7 +559,7 @@ class FItemStyle with Diagnosticable, _$FItemStyleFunctions {
          ),
          contentDecoration: .from(
            ShapeDecoration(
-             shape: RoundedSuperellipseBorder(borderRadius: style.borderRadius.md),
+             shape: FG2ConcentricBorder(inset: 5, borderRadius: style.borderRadius.lg),
              color: colors.background,
            ),
            variants: {
@@ -592,6 +592,6 @@ class FItemStyle with Diagnosticable, _$FItemStyleFunctions {
            pressedExitDuration: const Duration(milliseconds: 25),
          ),
          focusedOutlineStyle: style.focusedOutlineStyle.copyWith(spacing: -style.borderWidth),
-         padding: const .symmetric(horizontal: 4),
+         padding: const .symmetric(horizontal: 6),
        );
 }

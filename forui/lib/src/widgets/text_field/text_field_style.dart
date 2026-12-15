@@ -24,6 +24,15 @@ import 'package:forui/src/theme/variant.dart';
 })
 part 'text_field_style.design.dart';
 
+/// The visual style variant of an [FTextField] or [FTextFormField].
+enum FTextFieldStyleVariant {
+  /// The default bordered text field style.
+  outline,
+
+  /// A borderless filled secondary text field style, ideal for search bars.
+  secondary,
+}
+
 /// [FTextFieldStyle]'s size styles.
 extension type FTextFieldSizeStyles(
   FVariants<FTextFieldSizeVariantConstraint, FTextFieldSizeVariant, FTextFieldStyle, FTextFieldStyleDelta> _
@@ -66,7 +75,7 @@ extension type FTextFieldSizeStyles(
       final md = textField(
         buttonStyle,
         const BoxConstraints(minHeight: 44),
-        const .symmetric(horizontal: 12, vertical: 10),
+        const .symmetric(horizontal: 16, vertical: 10),
       );
       return FTextFieldSizeStyles(
         FVariants(
@@ -75,13 +84,13 @@ extension type FTextFieldSizeStyles(
             [.sm]: textField(
               buttonStyle,
               const BoxConstraints(minHeight: 40),
-              const .symmetric(horizontal: 12, vertical: 8),
+              const .symmetric(horizontal: 14, vertical: 8),
             ),
             [.md]: md,
             [.lg]: textField(
               buttonStyle,
               const BoxConstraints(minHeight: 48),
-              const .symmetric(horizontal: 12, vertical: 12),
+              const .symmetric(horizontal: 18, vertical: 12),
             ),
           },
         ),
@@ -90,7 +99,7 @@ extension type FTextFieldSizeStyles(
       final md = textField(
         buttonStyle,
         const BoxConstraints(minHeight: 36),
-        const .symmetric(horizontal: 10, vertical: 9),
+        const .symmetric(horizontal: 14, vertical: 9),
       );
       return FTextFieldSizeStyles(
         FVariants(
@@ -99,13 +108,98 @@ extension type FTextFieldSizeStyles(
             [.sm]: textField(
               ghost.xs.copyWith(iconContentStyle: ghost.xs.iconContentStyle.copyWith(iconStyle: iconStyle.cast())),
               const BoxConstraints(minHeight: 32),
-              const .symmetric(horizontal: 10, vertical: 7),
+              const .symmetric(horizontal: 12, vertical: 7),
             ),
             [.md]: md,
             [.lg]: textField(
               buttonStyle,
               const BoxConstraints(minHeight: 40),
-              const .symmetric(horizontal: 10, vertical: 11),
+              const .symmetric(horizontal: 16, vertical: 11),
+            ),
+          },
+        ),
+      );
+    }
+  }
+
+  /// Creates a borderless secondary [FTextFieldSizeStyles] that inherits its properties.
+  factory FTextFieldSizeStyles.secondary({
+    required FColors colors,
+    required FTypography typography,
+    required FStyle style,
+    required bool touch,
+  }) {
+    final iconStyle = FVariants<FTextFieldVariantConstraint, FTextFieldVariant, IconThemeData, IconThemeDataDelta>.from(
+      IconThemeData(color: colors.mutedForeground, size: typography.body.sm.fontSize),
+      variants: {
+        [.disabled]: .delta(color: colors.disable(colors.mutedForeground)),
+      },
+    );
+
+    FTextFieldStyle textField(
+      FButtonStyle buttonStyle,
+      BoxConstraints constraints,
+      EdgeInsetsGeometry contentPadding,
+    ) => FTextFieldStyle.secondary(
+      colors: colors,
+      style: style,
+      labelStyle: FLabelStyles.inherit(style: style).verticalStyle,
+      textStyle: typography.body.sm,
+      iconStyle: iconStyle,
+      buttonStyle: buttonStyle,
+      constraints: constraints,
+      contentPadding: contentPadding,
+    );
+
+    final ghost = FButtonStyles.inherit(colors: colors, typography: typography, style: style, touch: touch).ghost;
+    final buttonStyle = ghost.sm.copyWith(
+      iconContentStyle: ghost.sm.iconContentStyle.copyWith(iconStyle: iconStyle.cast()),
+    );
+
+    if (touch) {
+      final md = textField(
+        buttonStyle,
+        const BoxConstraints(minHeight: 44),
+        const .symmetric(horizontal: 16, vertical: 10),
+      );
+      return FTextFieldSizeStyles(
+        FVariants(
+          md,
+          variants: {
+            [.sm]: textField(
+              buttonStyle,
+              const BoxConstraints(minHeight: 40),
+              const .symmetric(horizontal: 14, vertical: 8),
+            ),
+            [.md]: md,
+            [.lg]: textField(
+              buttonStyle,
+              const BoxConstraints(minHeight: 48),
+              const .symmetric(horizontal: 18, vertical: 12),
+            ),
+          },
+        ),
+      );
+    } else {
+      final md = textField(
+        buttonStyle,
+        const BoxConstraints(minHeight: 36),
+        const .symmetric(horizontal: 14, vertical: 9),
+      );
+      return FTextFieldSizeStyles(
+        FVariants(
+          md,
+          variants: {
+            [.sm]: textField(
+              ghost.xs.copyWith(iconContentStyle: ghost.xs.iconContentStyle.copyWith(iconStyle: iconStyle.cast())),
+              const BoxConstraints(minHeight: 32),
+              const .symmetric(horizontal: 12, vertical: 7),
+            ),
+            [.md]: md,
+            [.lg]: textField(
+              buttonStyle,
+              const BoxConstraints(minHeight: 40),
+              const .symmetric(horizontal: 16, vertical: 11),
             ),
           },
         ),
@@ -230,9 +324,9 @@ class FTextFieldStyle extends FLabelStyle with _$FTextFieldStyleFunctions {
     this.cursorWidth = 2.0,
     this.cursorOpacityAnimates,
     this.constraints = const BoxConstraints(),
-    this.contentPadding = const .symmetric(horizontal: 10, vertical: 9),
-    this.clearButtonPadding = const .directional(end: 4),
-    this.obscureButtonPadding = const .directional(end: 4),
+    this.contentPadding = const .symmetric(horizontal: 14, vertical: 9),
+    this.clearButtonPadding = const .directional(end: 8),
+    this.obscureButtonPadding = const .directional(end: 8),
     this.scrollPadding = const .all(20),
     super.labelPadding,
     super.descriptionPadding,
@@ -286,28 +380,107 @@ class FTextFieldStyle extends FLabelStyle with _$FTextFieldStyleFunctions {
            },
          ),
          border: FVariants(
-           OutlineInputBorder(
+           FG2OutlineInputBorder(
              borderSide: BorderSide(color: colors.border, width: style.borderWidth),
-             borderRadius: style.borderRadius.md,
+             borderRadius: style.borderRadius.pill,
            ),
            variants: {
-             [.focused]: OutlineInputBorder(
+             [.focused]: FG2OutlineInputBorder(
                borderSide: BorderSide(color: colors.primary, width: style.borderWidth),
-               borderRadius: style.borderRadius.md,
+               borderRadius: style.borderRadius.pill,
              ),
              //
-             [.disabled]: OutlineInputBorder(
+             [.disabled]: FG2OutlineInputBorder(
                borderSide: BorderSide(color: colors.disable(colors.border), width: style.borderWidth),
-               borderRadius: style.borderRadius.md,
+               borderRadius: style.borderRadius.pill,
              ),
              //
-             [.error]: OutlineInputBorder(
+             [.error]: FG2OutlineInputBorder(
                borderSide: BorderSide(color: colors.error, width: style.borderWidth),
-               borderRadius: style.borderRadius.md,
+               borderRadius: style.borderRadius.pill,
              ),
-             [.error.and(.disabled)]: OutlineInputBorder(
+             [.error.and(.disabled)]: FG2OutlineInputBorder(
                borderSide: BorderSide(color: colors.disable(colors.error), width: style.borderWidth),
-               borderRadius: style.borderRadius.md,
+               borderRadius: style.borderRadius.pill,
+             ),
+           },
+         ),
+         labelTextStyle: style.formFieldStyle.labelTextStyle,
+         descriptionTextStyle: style.formFieldStyle.descriptionTextStyle,
+         errorTextStyle: style.formFieldStyle.errorTextStyle,
+         labelPadding: labelStyle.labelPadding,
+         descriptionPadding: labelStyle.descriptionPadding,
+         errorPadding: labelStyle.errorPadding,
+         childPadding: labelStyle.childPadding,
+       );
+
+  /// Creates a borderless secondary [FTextFieldStyle] that inherits its properties.
+  FTextFieldStyle.secondary({
+    required FColors colors,
+    required FStyle style,
+    required FLabelStyle labelStyle,
+    required TextStyle textStyle,
+    required FVariants<FTextFieldVariantConstraint, FTextFieldVariant, IconThemeData, IconThemeDataDelta> iconStyle,
+    required FButtonStyle buttonStyle,
+    required BoxConstraints constraints,
+    required EdgeInsetsGeometry contentPadding,
+  }) : this(
+         keyboardAppearance: colors.brightness,
+         color: FVariants(
+           colors.secondary,
+           variants: {
+             [.disabled]: colors.disable(colors.secondary),
+           },
+         ),
+         cursorColor: colors.primary,
+         constraints: constraints,
+         contentPadding: contentPadding,
+         iconStyle: iconStyle,
+         clearButtonStyle: buttonStyle,
+         obscureButtonStyle: buttonStyle.copyWith(
+           tappableStyle: const .delta(motion: .delta(bounceTween: FTappableMotion.noBounceTween)),
+         ),
+         contentTextStyle: FVariants.from(
+           textStyle.copyWith(color: colors.secondaryForeground),
+           variants: {
+             [.disabled]: .delta(color: colors.disable(colors.secondaryForeground)),
+           },
+         ),
+         hintTextStyle: FVariants.from(
+           textStyle.copyWith(color: colors.mutedForeground),
+           variants: {
+             [.disabled]: .delta(color: colors.disable(colors.mutedForeground)),
+           },
+         ),
+         counterTextStyle: FVariants.from(
+           textStyle.copyWith(color: colors.secondaryForeground),
+           variants: {
+             [.disabled]: .delta(color: colors.disable(colors.secondaryForeground)),
+           },
+         ),
+         border: FVariants(
+           FG2OutlineInputBorder.pill(
+             borderSide: .none,
+             borderRadius: style.borderRadius.pill,
+           ),
+           variants: {
+             [.focused]: FG2OutlineInputBorder.pill(
+               borderSide: .none,
+               borderRadius: style.borderRadius.pill,
+             ),
+             //
+             [.disabled]: FG2OutlineInputBorder.pill(
+               borderSide: .none,
+               borderRadius: style.borderRadius.pill,
+             ),
+             //
+             [.error]: FG2OutlineInputBorder.pill(
+               borderSide: .none,
+               borderRadius: style.borderRadius.pill,
+             ),
+             [.error.and(.disabled)]: FG2OutlineInputBorder.pill(
+               borderSide: .none,
+               borderRadius: style.borderRadius.pill,
              ),
            },
          ),

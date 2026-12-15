@@ -260,7 +260,7 @@ class FTimePickerStyle extends FPickerStyle with _$FTimePickerStyleFunctions {
              ? typography.body.lg.copyWith(fontWeight: .w500, height: 1.25)
              : typography.body.sm.copyWith(fontWeight: .w500),
          selectionDecoration: ShapeDecoration(
-           shape: RoundedSuperellipseBorder(borderRadius: style.borderRadius.md),
+           shape: FG2SquircleBorder(borderRadius: style.borderRadius.md),
            color: colors.muted,
          ),
          selectionHeightAdjustment: 5,

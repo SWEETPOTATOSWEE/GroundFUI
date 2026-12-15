@@ -1,6 +1,7 @@
 import 'package:flutter/widgets.dart';
 
 import 'package:forui/src/theme/delta/delta.dart';
+import 'package:forui/src/theme/g2_border.dart';
 
 /// A delta that applies modifications to a [ShapeDecoration].
 abstract class ShapeDecorationDelta with Delta {
@@ -125,6 +126,7 @@ class _DecorationBoxDelta extends _BoxDelta implements DecorationDelta {
           ContinuousRectangleBorder(:final borderRadius) => borderRadius,
           RoundedRectangleBorder(:final borderRadius) => borderRadius,
           RoundedSuperellipseBorder(:final borderRadius) => borderRadius,
+          FG2SquircleBorder(:final borderRadius) => borderRadius,
           _ => null,
         },
         .rectangle,

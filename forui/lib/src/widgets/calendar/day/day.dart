@@ -117,14 +117,14 @@ extension type FCalendarDayStyles(
   }) {
     final base = FCalendarDayStyle(
       textStyle: typography.body.sm.copyWith(color: colors.foreground),
-      foreground: ShapeDecoration(shape: RoundedSuperellipseBorder(borderRadius: style.borderRadius.md)),
+      foreground: ShapeDecoration(shape: FG2SquircleBorder(borderRadius: style.borderRadius.md)),
     );
 
     final focused = BorderSide(color: colors.primary, width: style.borderWidth);
     final selectedFocused = BorderSide(color: colors.border, width: style.borderWidth);
 
-    final start = RoundedSuperellipseBorder(borderRadius: .horizontal(start: style.borderRadius.md.topLeft));
-    final end = RoundedSuperellipseBorder(borderRadius: .horizontal(end: style.borderRadius.md.topLeft));
+    final start = FG2SquircleBorder(borderRadius: .horizontal(start: style.borderRadius.md.topLeft));
+    final end = FG2SquircleBorder(borderRadius: .horizontal(end: style.borderRadius.md.topLeft));
 
     return FCalendarDayStyles(
       FVariants.from(
@@ -132,14 +132,14 @@ extension type FCalendarDayStyles(
         variants: {
           [.focused]: .delta(
             foreground: .shapeDelta(
-              shape: RoundedSuperellipseBorder(side: focused, borderRadius: style.borderRadius.md),
+              shape: FG2SquircleBorder(side: focused, borderRadius: style.borderRadius.md),
             ),
           ),
           [.focused.and(.hovered), .focused.and(.pressed)]: .delta(
             textStyle: .delta(color: colors.secondaryForeground),
             foreground: .shapeDelta(
               color: colors.secondary,
-              shape: RoundedSuperellipseBorder(side: focused, borderRadius: style.borderRadius.md),
+              shape: FG2SquircleBorder(side: focused, borderRadius: style.borderRadius.md),
             ),
           ),
           [.hovered, .pressed]: .delta(
@@ -157,14 +157,14 @@ extension type FCalendarDayStyles(
           [.today.and(.focused)]: .delta(
             textStyle: .delta(decoration: () => .underline),
             foreground: .shapeDelta(
-              shape: RoundedSuperellipseBorder(side: focused, borderRadius: style.borderRadius.md),
+              shape: FG2SquircleBorder(side: focused, borderRadius: style.borderRadius.md),
             ),
           ),
           [.today.and(.focused).and(.hovered), .today.and(.focused).and(.pressed)]: .delta(
             textStyle: .delta(color: colors.secondaryForeground, decoration: () => .underline),
             foreground: .shapeDelta(
               color: colors.secondary,
-              shape: RoundedSuperellipseBorder(side: focused, borderRadius: style.borderRadius.md),
+              shape: FG2SquircleBorder(side: focused, borderRadius: style.borderRadius.md),
             ),
           ),
           [.today.and(.disabled)]: .delta(
@@ -179,14 +179,14 @@ extension type FCalendarDayStyles(
           [.adjacent.and(.focused)]: .delta(
             textStyle: .delta(color: colors.mutedForeground),
             foreground: .shapeDelta(
-              shape: RoundedSuperellipseBorder(side: focused, borderRadius: style.borderRadius.md),
+              shape: FG2SquircleBorder(side: focused, borderRadius: style.borderRadius.md),
             ),
           ),
           [.adjacent.and(.focused).and(.hovered), .adjacent.and(.focused).and(.pressed)]: .delta(
             textStyle: .delta(color: colors.secondaryForeground),
             foreground: .shapeDelta(
               color: colors.secondary,
-              shape: RoundedSuperellipseBorder(side: focused, borderRadius: style.borderRadius.md),
+              shape: FG2SquircleBorder(side: focused, borderRadius: style.borderRadius.md),
             ),
           ),
           [.adjacent.and(.disabled)]: .delta(textStyle: .delta(color: colors.disable(colors.mutedForeground))),
@@ -200,7 +200,7 @@ extension type FCalendarDayStyles(
           [.adjacent.and(.today).and(.focused)]: .delta(
             textStyle: .delta(color: colors.mutedForeground, decoration: () => .underline),
             foreground: .shapeDelta(
-              shape: RoundedSuperellipseBorder(side: focused, borderRadius: style.borderRadius.md),
+              shape: FG2SquircleBorder(side: focused, borderRadius: style.borderRadius.md),
             ),
           ),
           [
@@ -210,7 +210,7 @@ extension type FCalendarDayStyles(
             textStyle: .delta(color: colors.secondaryForeground, decoration: () => .underline),
             foreground: .shapeDelta(
               color: colors.secondary,
-              shape: RoundedSuperellipseBorder(side: focused, borderRadius: style.borderRadius.md),
+              shape: FG2SquircleBorder(side: focused, borderRadius: style.borderRadius.md),
             ),
           ),
           [.adjacent.and(.today).and(.disabled)]: .delta(
@@ -229,14 +229,14 @@ extension type FCalendarDayStyles(
             textStyle: .delta(color: colors.primaryForeground),
             foreground: .shapeDelta(
               color: colors.primary,
-              shape: RoundedSuperellipseBorder(side: selectedFocused, borderRadius: style.borderRadius.md),
+              shape: FG2SquircleBorder(side: selectedFocused, borderRadius: style.borderRadius.md),
             ),
           ),
           [.single.and(.focused).and(.hovered), .single.and(.focused).and(.pressed)]: .delta(
             textStyle: .delta(color: colors.primaryForeground),
             foreground: .shapeDelta(
               color: colors.hover(colors.primary),
-              shape: RoundedSuperellipseBorder(side: selectedFocused, borderRadius: style.borderRadius.md),
+              shape: FG2SquircleBorder(side: selectedFocused, borderRadius: style.borderRadius.md),
             ),
           ),
           [.single.and(.disabled)]: .delta(
@@ -255,14 +255,14 @@ extension type FCalendarDayStyles(
             textStyle: .delta(color: colors.primaryForeground, decoration: () => .underline),
             foreground: .shapeDelta(
               color: colors.primary,
-              shape: RoundedSuperellipseBorder(side: selectedFocused, borderRadius: style.borderRadius.md),
+              shape: FG2SquircleBorder(side: selectedFocused, borderRadius: style.borderRadius.md),
             ),
           ),
           [.single.and(.today).and(.focused).and(.hovered), .single.and(.today).and(.focused).and(.pressed)]: .delta(
             textStyle: .delta(color: colors.primaryForeground, decoration: () => .underline),
             foreground: .shapeDelta(
               color: colors.hover(colors.primary),
-              shape: RoundedSuperellipseBorder(side: selectedFocused, borderRadius: style.borderRadius.md),
+              shape: FG2SquircleBorder(side: selectedFocused, borderRadius: style.borderRadius.md),
             ),
           ),
           [.single.and(.today).and(.disabled)]: .delta(
@@ -285,7 +285,7 @@ extension type FCalendarDayStyles(
             textStyle: .delta(color: colors.primaryForeground),
             foreground: .shapeDelta(
               color: colors.primary,
-              shape: RoundedSuperellipseBorder(side: selectedFocused, borderRadius: style.borderRadius.md),
+              shape: FG2SquircleBorder(side: selectedFocused, borderRadius: style.borderRadius.md),
             ),
             background: .shapeDelta(color: colors.secondary, shape: start),
           ),
@@ -293,7 +293,7 @@ extension type FCalendarDayStyles(
             textStyle: .delta(color: colors.primaryForeground),
             foreground: .shapeDelta(
               color: colors.hover(colors.primary),
-              shape: RoundedSuperellipseBorder(side: selectedFocused, borderRadius: style.borderRadius.md),
+              shape: FG2SquircleBorder(side: selectedFocused, borderRadius: style.borderRadius.md),
             ),
             background: .shapeDelta(color: colors.secondary, shape: start),
           ),
@@ -316,7 +316,7 @@ extension type FCalendarDayStyles(
             textStyle: .delta(color: colors.primaryForeground, decoration: () => .underline),
             foreground: .shapeDelta(
               color: colors.primary,
-              shape: RoundedSuperellipseBorder(side: selectedFocused, borderRadius: style.borderRadius.md),
+              shape: FG2SquircleBorder(side: selectedFocused, borderRadius: style.borderRadius.md),
             ),
             background: .shapeDelta(color: colors.secondary, shape: start),
           ),
@@ -324,7 +324,7 @@ extension type FCalendarDayStyles(
             textStyle: .delta(color: colors.primaryForeground, decoration: () => .underline),
             foreground: .shapeDelta(
               color: colors.hover(colors.primary),
-              shape: RoundedSuperellipseBorder(side: selectedFocused, borderRadius: style.borderRadius.md),
+              shape: FG2SquircleBorder(side: selectedFocused, borderRadius: style.borderRadius.md),
             ),
             background: .shapeDelta(color: colors.secondary, shape: start),
           ),
@@ -349,7 +349,7 @@ extension type FCalendarDayStyles(
             textStyle: .delta(color: colors.primaryForeground),
             foreground: .shapeDelta(
               color: colors.primary,
-              shape: RoundedSuperellipseBorder(side: selectedFocused, borderRadius: style.borderRadius.md),
+              shape: FG2SquircleBorder(side: selectedFocused, borderRadius: style.borderRadius.md),
             ),
             background: .shapeDelta(color: colors.secondary, shape: end),
           ),
@@ -357,7 +357,7 @@ extension type FCalendarDayStyles(
             textStyle: .delta(color: colors.primaryForeground),
             foreground: .shapeDelta(
               color: colors.hover(colors.primary),
-              shape: RoundedSuperellipseBorder(side: selectedFocused, borderRadius: style.borderRadius.md),
+              shape: FG2SquircleBorder(side: selectedFocused, borderRadius: style.borderRadius.md),
             ),
             background: .shapeDelta(color: colors.secondary, shape: end),
           ),
@@ -380,7 +380,7 @@ extension type FCalendarDayStyles(
             textStyle: .delta(color: colors.primaryForeground, decoration: () => .underline),
             foreground: .shapeDelta(
               color: colors.primary,
-              shape: RoundedSuperellipseBorder(side: selectedFocused, borderRadius: style.borderRadius.md),
+              shape: FG2SquircleBorder(side: selectedFocused, borderRadius: style.borderRadius.md),
             ),
             background: .shapeDelta(color: colors.secondary, shape: end),
           ),
@@ -388,7 +388,7 @@ extension type FCalendarDayStyles(
             textStyle: .delta(color: colors.primaryForeground, decoration: () => .underline),
             foreground: .shapeDelta(
               color: colors.hover(colors.primary),
-              shape: RoundedSuperellipseBorder(side: selectedFocused, borderRadius: style.borderRadius.md),
+              shape: FG2SquircleBorder(side: selectedFocused, borderRadius: style.borderRadius.md),
             ),
             background: .shapeDelta(color: colors.secondary, shape: end),
           ),

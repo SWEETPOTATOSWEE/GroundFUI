@@ -9,7 +9,7 @@ import 'package:flutter_test/flutter_test.dart';
 
 import 'package:forui/forui.dart';
 
-final relativePath = Directory.current.path.contains('forui${Platform.pathSeparator}forui')
+final relativePath = Directory.current.path.endsWith('${Platform.pathSeparator}forui')
     ? '.'
     : '${Directory.current.path}/forui';
 

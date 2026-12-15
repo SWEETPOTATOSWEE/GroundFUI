@@ -286,7 +286,7 @@ class FSelectContentStyle extends FPopoverStyle with Diagnosticable, _$FSelectCo
     required this.sectionStyle,
     required this.scrollHandleStyle,
     required super.decoration,
-    this.padding = const .symmetric(vertical: 6),
+    this.padding = const .symmetric(vertical: 5),
     super.barrierFilter,
     super.backgroundFilter,
     super.popoverPadding,
@@ -302,6 +302,6 @@ class FSelectContentStyle extends FPopoverStyle with Diagnosticable, _$FSelectCo
     required bool touch,
   }) : sectionStyle = .inherit(colors: colors, style: style, typography: typography, touch: touch),
        scrollHandleStyle = .inherit(colors: colors, icons: icons, typography: typography),
-       padding = const .symmetric(vertical: 6),
+       padding = const .symmetric(vertical: 5),
        super.inherit();
 }

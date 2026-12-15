@@ -11,6 +11,7 @@ workspace:
   - forui_hooks
   - forui_internal_gen
   - spotlight
+  - ui_showcase
 
 dev_dependencies:
   flint: ^2.15.0

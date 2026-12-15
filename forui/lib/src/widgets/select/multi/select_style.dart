@@ -112,10 +112,10 @@ extension type FMultiSelectFieldSizeStyles(
     if (touch) {
       final md = field(
         buttonStyle: buttonStyle,
-        contentPadding: const .directional(start: 12, end: 8, top: 4, bottom: 4),
+        contentPadding: const .directional(start: 16, end: 12, top: 4, bottom: 4),
         hintPadding: const .directional(start: 4, top: 6, bottom: 6),
         tagPadding: const .symmetric(vertical: 9, horizontal: 10),
-        tagBorderRadius: style.borderRadius.md,
+        tagBorderRadius: style.borderRadius.pill,
       );
 
       return FMultiSelectFieldSizeStyles(
@@ -124,18 +124,18 @@ extension type FMultiSelectFieldSizeStyles(
           variants: {
             [.sm]: field(
               buttonStyle: buttonStyle,
-              contentPadding: const .directional(start: 12, end: 8, top: 5, bottom: 5),
+              contentPadding: const .directional(start: 14, end: 10, top: 5, bottom: 5),
               hintPadding: const .directional(start: 4, top: 3, bottom: 3),
               tagPadding: const .symmetric(vertical: 7, horizontal: 10),
-              tagBorderRadius: style.borderRadius.sm,
+              tagBorderRadius: style.borderRadius.pill,
             ),
             [.md]: md,
             [.lg]: field(
               buttonStyle: buttonStyle,
-              contentPadding: const .directional(start: 12, end: 8, top: 5, bottom: 5),
+              contentPadding: const .directional(start: 18, end: 14, top: 5, bottom: 5),
               hintPadding: const .directional(start: 4, top: 7, bottom: 7),
               tagPadding: const .symmetric(vertical: 11, horizontal: 10),
-              tagBorderRadius: style.borderRadius.md,
+              tagBorderRadius: style.borderRadius.pill,
             ),
           },
         ),
@@ -143,10 +143,10 @@ extension type FMultiSelectFieldSizeStyles(
     } else {
       final md = field(
         buttonStyle: buttonStyle,
-        contentPadding: const .directional(start: 10, end: 8, top: 5, bottom: 5),
+        contentPadding: const .directional(start: 14, end: 12, top: 5, bottom: 5),
         hintPadding: const .directional(start: 4, top: 4, bottom: 4),
         tagPadding: const .symmetric(vertical: 6, horizontal: 8),
-        tagBorderRadius: style.borderRadius.md,
+        tagBorderRadius: style.borderRadius.pill,
       );
       return FMultiSelectFieldSizeStyles(
         FVariants(
@@ -156,18 +156,18 @@ extension type FMultiSelectFieldSizeStyles(
               buttonStyle: ghost.xs.copyWith(
                 iconContentStyle: ghost.xs.iconContentStyle.copyWith(iconStyle: iconStyle.cast()),
               ),
-              contentPadding: const .directional(start: 10, end: 8, top: 3, bottom: 3),
+              contentPadding: const .directional(start: 12, end: 10, top: 3, bottom: 3),
               hintPadding: const .directional(start: 4, top: 4, bottom: 4),
               tagPadding: const .symmetric(vertical: 4, horizontal: 8),
-              tagBorderRadius: style.borderRadius.xs,
+              tagBorderRadius: style.borderRadius.pill,
             ),
             [.md]: md,
             [.lg]: field(
               buttonStyle: buttonStyle,
-              contentPadding: const .directional(start: 10, end: 8, top: 5, bottom: 5),
+              contentPadding: const .directional(start: 16, end: 14, top: 5, bottom: 5),
               hintPadding: const .directional(start: 4, top: 6, bottom: 6),
               tagPadding: const .symmetric(vertical: 8, horizontal: 8),
-              tagBorderRadius: style.borderRadius.md,
+              tagBorderRadius: style.borderRadius.pill,
             ),
           },
         ),
@@ -274,40 +274,40 @@ class FMultiSelectFieldStyle extends FLabelStyle with Diagnosticable, _$FMultiSe
   }) : this(
          decoration: FVariants(
            ShapeDecoration(
-             shape: RoundedSuperellipseBorder(
+             shape: FG2PillBorder(
                side: BorderSide(color: colors.border, width: style.borderWidth),
-               borderRadius: style.borderRadius.md,
+               borderRadius: style.borderRadius.pill,
              ),
              color: colors.card,
            ),
            variants: {
              [.focused]: ShapeDecoration(
-               shape: RoundedSuperellipseBorder(
+               shape: FG2PillBorder(
                  side: BorderSide(color: colors.primary, width: style.borderWidth),
-                 borderRadius: style.borderRadius.md,
+                 borderRadius: style.borderRadius.pill,
                ),
                color: colors.card,
              ),
              //
              [.disabled]: ShapeDecoration(
-               shape: RoundedSuperellipseBorder(
+               shape: FG2PillBorder(
                  side: BorderSide(color: colors.disable(colors.border), width: style.borderWidth),
-                 borderRadius: style.borderRadius.md,
+                 borderRadius: style.borderRadius.pill,
                ),
                color: colors.card,
              ),
              //
              [.error]: ShapeDecoration(
-               shape: RoundedSuperellipseBorder(
+               shape: FG2PillBorder(
                  side: BorderSide(color: colors.error, width: style.borderWidth),
-                 borderRadius: style.borderRadius.md,
+                 borderRadius: style.borderRadius.pill,
                ),
                color: colors.card,
              ),
              [.error.and(.disabled)]: ShapeDecoration(
-               shape: RoundedSuperellipseBorder(
+               shape: FG2PillBorder(
                  side: BorderSide(color: colors.disable(colors.error), width: style.borderWidth),
-                 borderRadius: style.borderRadius.md,
+                 borderRadius: style.borderRadius.pill,
                ),
                color: colors.disable(colors.card),
              ),
