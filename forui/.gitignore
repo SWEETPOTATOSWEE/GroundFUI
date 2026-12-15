@@ -35,6 +35,6 @@ test/**/*_test.mocks.dart
 /.temp/
 .i10n.txt
 
-## Generated Dart files
-**.control.dart
-**.design.dart
+## Generated Dart files (tracked so git dependencies work without build_runner)
+# **.control.dart
+# **.design.dart
